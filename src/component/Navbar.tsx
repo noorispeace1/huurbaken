@@ -108,29 +108,29 @@ const Navbar = () => {
             : "bg-white/90 dark:bg-[#0F1F1D]/90 backdrop-blur-md border-b border-[#F9FAFB] dark:border-[#1C2E2C]"
         }`}
       >
-        <div className={pathname?.startsWith("/dashboard") ? "max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-8" : "max-w-[1200px] mx-auto px-3 sm:px-6 lg:px-8"}>
-          <div className="flex items-center justify-between h-[68px] gap-3">
+        <div className={pathname?.startsWith("/dashboard") ? "max-w-[1600px] mx-auto px-2.5 sm:px-6 lg:px-8" : "max-w-[1200px] mx-auto px-2.5 sm:px-6 lg:px-8"}>
+          <div className="flex items-center justify-between h-[64px] sm:h-[68px] gap-2">
 
             {/* ── Brand ── */}
-            <div className="flex items-center gap-2.5 sm:gap-4 shrink-0">
+            <div className="flex items-center gap-1.5 sm:gap-4 shrink-0">
               {/* Mobile hamburger */}
               <button
-                className="lg:hidden flex flex-col justify-center items-center w-9 h-9 gap-1.5 rounded-xl hover:bg-[#F9FAFB] dark:hover:bg-white/10 transition-colors shrink-0"
+                className="lg:hidden flex flex-col justify-center items-center w-8 h-8 sm:w-9 sm:h-9 gap-1 sm:gap-1.5 rounded-lg sm:rounded-xl hover:bg-[#F9FAFB] dark:hover:bg-white/10 transition-colors shrink-0"
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
                 aria-label="Toggle menu"
               >
-                <span className={`block w-5 h-0.5 bg-[#374151] dark:bg-gray-200 rounded-full transition-all duration-300 ${isMenuOpen ? "rotate-45 translate-y-2" : ""}`} />
-                <span className={`block w-5 h-0.5 bg-[#374151] dark:bg-gray-200 rounded-full transition-all duration-300 ${isMenuOpen ? "opacity-0" : ""}`} />
-                <span className={`block w-5 h-0.5 bg-[#374151] dark:bg-gray-200 rounded-full transition-all duration-300 ${isMenuOpen ? "-rotate-45 -translate-y-2" : ""}`} />
+                <span className={`block w-4 sm:w-5 h-0.5 bg-[#374151] dark:bg-gray-200 rounded-full transition-all duration-300 ${isMenuOpen ? "rotate-45 translate-y-1.5 sm:translate-y-2" : ""}`} />
+                <span className={`block w-4 sm:w-5 h-0.5 bg-[#374151] dark:bg-gray-200 rounded-full transition-all duration-300 ${isMenuOpen ? "opacity-0" : ""}`} />
+                <span className={`block w-4 sm:w-5 h-0.5 bg-[#374151] dark:bg-gray-200 rounded-full transition-all duration-300 ${isMenuOpen ? "-rotate-45 -translate-y-1.5 sm:-translate-y-2" : ""}`} />
               </button>
 
-              <Link href="/" className="flex items-center gap-2 group shrink-0">
+              <Link href="/" className="flex items-center gap-1.5 sm:gap-2 group shrink-0">
                 <img
                   src="/huurbaken-icon.svg"
                   alt="Huurbaken"
-                  className="w-8 h-8 sm:w-9 sm:h-9 object-contain group-hover:scale-105 transition-transform duration-200 shrink-0"
+                  className="w-7 h-7 sm:w-9 sm:h-9 object-contain group-hover:scale-105 transition-transform duration-200 shrink-0"
                 />
-                <span className="font-extrabold text-[1.15rem] sm:text-[1.35rem] text-[#1C1C1E] dark:text-white tracking-tight leading-none whitespace-nowrap">
+                <span className="hidden min-[355px]:inline font-extrabold text-[15px] sm:text-[1.35rem] text-[#1C1C1E] dark:text-white tracking-tight leading-none whitespace-nowrap">
                   Huur<span className="text-[#009282]">baken</span>
                 </span>
               </Link>
@@ -159,21 +159,21 @@ const Navbar = () => {
             </div>
 
             {/* ── User Actions ── */}
-            <div className="flex items-center gap-2 shrink-0">
-              <div className="lg:hidden">
+            <div className="flex items-center gap-1 sm:gap-2 shrink-0">
+              <div className="lg:hidden shrink-0">
                 <NotificationBell />
               </div>
 
-              {/* ── Bilingual Language Switch (NL / EN) (visible sm+; inside mobile drawer on <sm) ── */}
+              {/* ── Bilingual Language Switch (NL / EN) ── */}
               <div
-                className="hidden sm:flex items-center bg-[#F3F4F6] dark:bg-white/10 p-1 rounded-xl border border-[#E5E7EB] dark:border-white/10"
+                className="flex items-center bg-[#F3F4F6] dark:bg-white/10 p-0.5 sm:p-1 rounded-lg sm:rounded-xl border border-[#E5E7EB] dark:border-white/10 shrink-0"
                 role="group"
                 aria-label="Language switch"
               >
                 <button
                   type="button"
                   onClick={() => setLang("nl")}
-                  className={`px-2.5 py-1 rounded-lg text-[11px] font-extrabold tracking-wider transition-all ${
+                  className={`px-1.5 sm:px-2.5 py-1 rounded-md sm:rounded-lg text-[10px] sm:text-[11px] font-extrabold tracking-wider transition-all ${
                     lang === "nl"
                       ? "bg-[#009282] text-white shadow-sm"
                       : "text-[#6B7280] dark:text-gray-300 hover:text-[#1C1C1E] dark:hover:text-white"
@@ -184,7 +184,7 @@ const Navbar = () => {
                 <button
                   type="button"
                   onClick={() => setLang("en")}
-                  className={`px-2.5 py-1 rounded-lg text-[11px] font-extrabold tracking-wider transition-all ${
+                  className={`px-1.5 sm:px-2.5 py-1 rounded-md sm:rounded-lg text-[10px] sm:text-[11px] font-extrabold tracking-wider transition-all ${
                     lang === "en"
                       ? "bg-[#009282] text-white shadow-sm"
                       : "text-[#6B7280] dark:text-gray-300 hover:text-[#1C1C1E] dark:hover:text-white"
@@ -194,11 +194,11 @@ const Navbar = () => {
                 </button>
               </div>
 
-              {/* ── Dark / Light Toggle (visible sm+; inside mobile drawer on <sm) ── */}
+              {/* ── Dark / Light Toggle ── */}
               <button
                 onClick={toggleTheme}
                 aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-                className="hidden sm:flex relative w-10 h-10 rounded-xl items-center justify-center transition-all duration-200 hover:scale-105 focus:outline-none"
+                className="relative w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl flex items-center justify-center transition-all duration-200 hover:scale-105 focus:outline-none shrink-0"
                 style={{
                   background: isDark ? "#0B1A18" : "#F1F5F4",
                   boxShadow: isDark
@@ -215,12 +215,12 @@ const Navbar = () => {
                 >
                   {isDark ? (
                     /* Moon icon */
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#009282" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <svg className="w-4 h-4 sm:w-[18px] sm:h-[18px]" viewBox="0 0 24 24" fill="none" stroke="#009282" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                       <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
                     </svg>
                   ) : (
                     /* Sun icon */
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B1A18" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <svg className="w-4 h-4 sm:w-[18px] sm:h-[18px]" viewBox="0 0 24 24" fill="none" stroke="#0B1A18" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                       <circle cx="12" cy="12" r="5" />
                       <line x1="12" y1="1" x2="12" y2="3" />
                       <line x1="12" y1="21" x2="12" y2="23" />
@@ -236,28 +236,28 @@ const Navbar = () => {
               </button>
 
               {isPending ? (
-                <div className="hidden sm:block w-9 h-9 rounded-full bg-[#F3F4F6] animate-pulse" />
+                <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#F3F4F6] animate-pulse shrink-0" />
               ) : session ? (
-                /* ── Logged In (visible sm+; mobile profile card is inside hamburger drawer) ── */
-                <div className="hidden sm:flex relative items-center gap-3" ref={dropdownRef}>
+                /* ── Logged In ── */
+                <div className="flex relative items-center shrink-0" ref={dropdownRef}>
 
                   {/* Avatar Button */}
                   <button
                     onClick={() => setIsProfileOpen(!isProfileOpen)}
-                    className="flex items-center gap-2.5 py-1.5 pl-1.5 pr-3 rounded-2xl border border-[#E5E7EB] hover:border-[#D1D5DB] hover:bg-[#F9FAFB] transition-all group"
+                    className="flex items-center gap-1.5 sm:gap-2.5 p-0.5 sm:py-1.5 sm:pl-1.5 sm:pr-3 rounded-xl sm:rounded-2xl border border-[#E5E7EB] dark:border-white/15 hover:border-[#D1D5DB] hover:bg-[#F9FAFB] dark:hover:bg-white/10 transition-all group"
                   >
                     <img
                       src={session.user?.image || `https://ui-avatars.com/api/?name=${encodeURIComponent(session.user?.name || "U")}&background=009282&color=fff`}
                       alt="Avatar"
-                      className="w-8 h-8 rounded-xl border border-[#E5E7EB] object-cover"
+                      className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl border border-[#E5E7EB] object-cover"
                       referrerPolicy="no-referrer"
                     />
-                    <span className="hidden sm:block text-[13px] font-semibold text-[#374151] max-w-[90px] truncate">
+                    <span className="hidden sm:block text-[13px] font-semibold text-[#374151] dark:text-gray-200 max-w-[90px] truncate">
                       {session.user?.name?.split(" ")[0] || "Account"}
                     </span>
                     <svg
                       width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"
-                      className={`transition-transform duration-200 ${isProfileOpen ? "rotate-180" : ""}`}
+                      className={`hidden sm:block transition-transform duration-200 ${isProfileOpen ? "rotate-180" : ""}`}
                     >
                       <polyline points="6 9 12 15 18 9"/>
                     </svg>
@@ -265,7 +265,7 @@ const Navbar = () => {
 
                   {/* Profile Dropdown */}
                   {isProfileOpen && (
-                    <div className="absolute top-[calc(100%+8px)] right-0 w-72 bg-white border border-[#E5E7EB] shadow-[0_8px_40px_rgba(0,0,0,0.12)] rounded-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+                    <div className="absolute top-[calc(100%+8px)] right-0 w-72 max-w-[calc(100vw-1.5rem)] bg-white border border-[#E5E7EB] shadow-[0_8px_40px_rgba(0,0,0,0.12)] rounded-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150 z-50">
                       {/* User Info */}
                       <div className="p-4 bg-gradient-to-br from-[#F0FBF9] to-[#F9FAFB] border-b border-[#E5E7EB]">
                         <div className="flex items-center gap-3">
@@ -373,46 +373,6 @@ const Navbar = () => {
               </Link>
             ))}
 
-
-            {/* Mobile Language & Theme Switch (< sm) */}
-            <div className="sm:hidden mt-2 pt-3 border-t border-[#F3F4F6] dark:border-white/10 flex items-center justify-between gap-3">
-              <div
-                className="flex items-center bg-[#F3F4F6] dark:bg-white/10 p-1 rounded-xl border border-[#E5E7EB] dark:border-white/10"
-                role="group"
-                aria-label="Mobile language switch"
-              >
-                <button
-                  type="button"
-                  onClick={() => setLang("nl")}
-                  className={`px-3 py-1.5 rounded-lg text-[11px] font-extrabold tracking-wider transition-all ${
-                    lang === "nl"
-                      ? "bg-[#009282] text-white shadow-sm"
-                      : "text-[#6B7280] dark:text-gray-300"
-                  }`}
-                >
-                  NL
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setLang("en")}
-                  className={`px-3 py-1.5 rounded-lg text-[11px] font-extrabold tracking-wider transition-all ${
-                    lang === "en"
-                      ? "bg-[#009282] text-white shadow-sm"
-                      : "text-[#6B7280] dark:text-gray-300"
-                  }`}
-                >
-                  EN
-                </button>
-              </div>
-
-              <button
-                type="button"
-                onClick={toggleTheme}
-                className="flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold bg-[#F3F4F6] dark:bg-white/10 text-[#0B1A18] dark:text-white border border-[#E5E7EB] dark:border-white/10"
-              >
-                <span>{isDark ? "🌙 Dark" : "☀️ Light"}</span>
-              </button>
-            </div>
 
             {/* Mobile Auth */}
             <div className="mt-3 pt-3 border-t border-[#F3F4F6]">  

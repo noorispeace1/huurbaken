@@ -34,8 +34,6 @@ yarn-error.log*
 .pnpm-debug.log*
 
 # env files (can opt-in for committing if needed)
-.env
-.env.local
 .env*.local
 public/uploads/*
 !public/uploads/.gitkeep
@@ -48,4 +46,3 @@ public/uploads/*
 *.tsbuildinfo
 next-env.d.ts
 config.bat
-.env*

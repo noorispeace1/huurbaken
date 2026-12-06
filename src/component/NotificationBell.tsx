@@ -279,13 +279,13 @@ export default function NotificationBell() {
         onClick={handleToggle}
         aria-label={lang === "nl" ? "Meldingen" : "Notifications"}
         aria-expanded={open}
-        className={`relative flex items-center justify-center sm:justify-start gap-1.5 w-10 h-10 sm:w-auto sm:px-3 rounded-xl text-[14px] font-bold transition-all duration-200 cursor-pointer ${
+        className={`relative flex items-center justify-center sm:justify-start gap-1.5 w-8 h-8 sm:w-auto sm:h-10 sm:px-3 rounded-lg sm:rounded-xl text-[14px] font-bold transition-all duration-200 cursor-pointer shrink-0 ${
           open
             ? "bg-[#009282] text-white shadow-[0_4px_14px_rgba(0,146,130,0.35)]"
             : "bg-[#F1F5F4] dark:bg-white/10 sm:bg-transparent text-[#0B1A18] dark:text-gray-200 hover:bg-[#009282]/10 hover:text-[#009282]"
         }`}
       >
-        <Bell className="w-[18px] h-[18px] shrink-0" />
+        <Bell className="w-4 h-4 sm:w-[18px] sm:h-[18px] shrink-0" />
         <span className="hidden xl:inline text-[13px]">
           {lang === "nl" ? "Meldingen" : "Notifications"}
         </span>
