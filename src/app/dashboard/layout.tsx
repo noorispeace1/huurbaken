@@ -1,13 +1,18 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import DashboardSidebar from "@/component/dashboard/DashboardSidebar";
+import DashboardSpinner from "@/component/dashboard/DashboardSpinner";
 import { useSession } from "@/lib/auth-client";
 import { useRouter } from "next/navigation";
+import { ChevronRight } from "lucide-react";
 
-
-const DashboardLayout = ({ children }) => {
+const DashboardLayout = ({ children }: { children: React.ReactNode }) => {
   const [isMobileOpen, setIsMobileOpen] = useState(false);
+  const [isDesktopOpen, setIsDesktopOpen] = useState(true);
+  const [dragOffset, setDragOffset] = useState(0);
+
+  const touchStartRef = useRef<{ x: number; y: number; active: boolean } | null>(null);
   const { data: session, isPending } = useSession();
   const router = useRouter();
 
@@ -18,79 +23,137 @@ const DashboardLayout = ({ children }) => {
     }
   }, [session, isPending, router]);
 
-  // Loading / Redirecting state
+  // Global touch swipe gesture ("slider moto tan dile ashbe / close hobe")
+  const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+    const touch = e.touches[0];
+    if (!touch) return;
+    // Allow right swipe from anywhere near the left edge (<= 100px) when closed, or left swipe anywhere when open
+    const canSwipe = isMobileOpen || touch.clientX <= 100;
+    touchStartRef.current = { x: touch.clientX, y: touch.clientY, active: canSwipe };
+  };
+
+  const handleTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (!touchStartRef.current?.active) return;
+    const touch = e.touches[0];
+    if (!touch) return;
+
+    const deltaX = touch.clientX - touchStartRef.current.x;
+    const deltaY = Math.abs(touch.clientY - touchStartRef.current.y);
+
+    // Cancel horizontal drag if scrolling vertically
+    if (deltaY > Math.abs(deltaX) && Math.abs(deltaX) < 15) {
+      touchStartRef.current.active = false;
+      setDragOffset(0);
+      return;
+    }
+
+    if (!isMobileOpen && deltaX > 0) {
+      setDragOffset(Math.min(deltaX, 288));
+    } else if (isMobileOpen && deltaX < 0) {
+      setDragOffset(Math.max(deltaX, -288));
+    }
+  };
+
+  const handleTouchEnd = () => {
+    if (!touchStartRef.current?.active) {
+      setDragOffset(0);
+      return;
+    }
+    if (!isMobileOpen && dragOffset > 55) {
+      setIsMobileOpen(true);
+    } else if (isMobileOpen && dragOffset < -55) {
+      setIsMobileOpen(false);
+    }
+    touchStartRef.current = null;
+    setDragOffset(0);
+  };
+
+  const handleHamburgerClick = () => {
+    if (typeof window !== "undefined" && window.innerWidth >= 1024) {
+      setIsDesktopOpen((prev) => !prev);
+    } else {
+      setIsMobileOpen((prev) => !prev);
+    }
+  };
+
   if (isPending || !session) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="flex flex-col items-center gap-4">
-          <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#009282] to-[#00b8a4] animate-pulse shadow-lg" />
-          <p className="text-[#9CA3AF] text-sm font-medium">Loading dashboard...</p>
-        </div>
-      </div>
+      <DashboardSpinner
+        variant="full"
+        label="Loading dashboard..."
+        sublabel="Verifying your Huurbaken session"
+      />
     );
   }
 
-  // Not authenticated
-  // if (!session) {
-  //   return (
-  //     <div className="min-h-screen flex items-center justify-center bg-[#F9FAFB]">
-  //       <div className="text-center max-w-sm">
-  //         <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#009282] to-[#00b8a4] flex items-center justify-center mx-auto mb-5 shadow-lg">
-  //           <svg className="w-8 h-8 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-  //             <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/>
-  //           </svg>
-  //         </div>
-  //         <h2 className="text-xl font-bold text-[#1C1C1E] mb-2">Access Restricted</h2>
-  //         <p className="text-[#6B7280] text-sm mb-6">Please sign in to view your dashboard.</p>
-  //         <Link href="/auth/signin" className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-[#009282] to-[#00a896] text-white font-bold rounded-xl shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all">
-  //           Sign In to Continue
-  //         </Link>
-  //       </div>
-  //     </div>
-  //   );
-  // }
+  const sidebarVisible = isDesktopOpen;
 
   return (
-    <div className="flex min-h-screen">
-      {/* Sidebar */}
+    <div
+      onTouchStart={handleTouchStart}
+      onTouchMove={handleTouchMove}
+      onTouchEnd={handleTouchEnd}
+      className="flex flex-1 min-h-[calc(100dvh-69px)] w-full bg-[#F8FAFC] dark:bg-[#0B1615] relative"
+    >
+      {/* Sidebar (Desktop collapsible full-height + Mobile swipeable drawer) */}
       <DashboardSidebar
         isMobileOpen={isMobileOpen}
+        isDesktopOpen={isDesktopOpen}
+        dragOffset={dragOffset}
         onMobileClose={() => setIsMobileOpen(false)}
+        onToggleDesktop={() => setIsDesktopOpen((prev) => !prev)}
       />
 
-      {/* Main content area */}
-      <div className="flex-1 flex flex-col min-w-0">
+      {/* Mobile Left-Edge Quick Slider Pill */}
+      {!isMobileOpen && (
+        <button
+          type="button"
+          onClick={() => setIsMobileOpen(true)}
+          aria-label="Open sidebar drawer"
+          className="lg:hidden fixed left-0 top-1/2 -translate-y-1/2 z-30 flex items-center justify-center w-6 h-14 bg-[#009282]/90 text-white rounded-r-xl shadow-lg backdrop-blur-sm hover:w-7 transition-all"
+        >
+          <ChevronRight className="w-4 h-4" />
+        </button>
+      )}
 
-        {/* ── Top Bar ── */}
-        <header className="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-[#F3F4F6] h-[72px] flex items-center px-6 sm:px-10 gap-4">
-          {/* Mobile hamburger */}
+      {/* Main content area */}
+      <div className="flex-1 flex flex-col min-w-0 min-h-[calc(100dvh-69px)]">
+        {/* ── Compact Dashboard Bar with Universal Hamburger Menu ── */}
+        <header className="sticky top-[68px] z-20 bg-white/95 dark:bg-[#0F1F1D]/95 backdrop-blur-md border-b border-[#E5E7EB]/80 dark:border-white/10 h-16 flex items-center px-4 sm:px-8 gap-3 sm:gap-4 shrink-0">
+          {/* Universal Hamburger Button (Mobile slide drawer + Desktop show/hide toggle) */}
           <button
-            className="lg:hidden flex flex-col justify-center items-center w-10 h-10 gap-1.5 rounded-xl hover:bg-[#F3F4F6] transition-colors"
-            onClick={() => setIsMobileOpen(true)}
-            aria-label="Open menu"
+            type="button"
+            onClick={handleHamburgerClick}
+            aria-label="Toggle dashboard sidebar"
+            title={sidebarVisible ? "Toggle or hide sidebar" : "Show sidebar"}
+            className="flex flex-col justify-center items-center w-10 h-10 gap-1.5 rounded-xl border border-gray-200 dark:border-white/10 hover:bg-[#F3F4F6] dark:hover:bg-white/10 transition-colors shrink-0 cursor-pointer"
           >
-            <span className="block w-5 h-0.5 bg-[#374151] rounded-full" />
-            <span className="block w-5 h-0.5 bg-[#374151] rounded-full" />
-            <span className="block w-3 h-0.5 bg-[#374151] rounded-full self-start" />
+            <span className="block w-5 h-0.5 bg-[#374151] dark:bg-gray-200 rounded-full transition-all" />
+            <span className="block w-5 h-0.5 bg-[#374151] dark:bg-gray-200 rounded-full transition-all" />
+            <span className="block w-3.5 h-0.5 bg-[#009282] rounded-full self-start ml-2.5 transition-all" />
           </button>
 
-          {/* Breadcrumb / Title */}
-          <div className="flex-1 min-w-0 flex items-center gap-4">
-            <h1 className="text-[16px] font-bold text-[#1C1C1E] truncate">
-              {session?.user?.name ? `Welcome back, ${session.user.name.split(" ")[0]} 👋` : "Dashboard"}
+          {/* Greeting + Date */}
+          <div className="flex-1 min-w-0 flex items-center gap-3 sm:gap-4">
+            <h1 className="text-[15px] sm:text-[16px] font-bold text-[#1C1C1E] dark:text-white truncate">
+              {session?.user?.name
+                ? `Welcome back, ${session.user.name.split(" ")[0]} 👋`
+                : "Dashboard"}
             </h1>
-            <span className="hidden sm:block text-[#D1D5DB]">|</span>
-            <p className="text-[13px] font-medium text-[#9CA3AF] hidden sm:block">
-              {new Date().toLocaleDateString("en-US", { weekday: "long", year: "numeric", month: "long", day: "numeric" })}
+            <span className="hidden md:block text-[#D1D5DB] dark:text-white/20">|</span>
+            <p className="text-[13px] font-medium text-[#6B7280] dark:text-gray-400 hidden md:block truncate">
+              {new Date().toLocaleDateString("en-US", {
+                weekday: "long",
+                year: "numeric",
+                month: "long",
+                day: "numeric",
+              })}
             </p>
           </div>
-
-          {/* Right side actions */}
-         
         </header>
 
-        {/* ── Main Content ── */}
-        <main className="flex-1 p-6 sm:p-10 overflow-x-hidden">
+        {/* ── Scrollable Main Content ── */}
+        <main className="flex-1 w-full p-4 sm:p-6 lg:p-8">
           {children}
         </main>
       </div>

@@ -6,6 +6,8 @@ import Footer from "@/component/Footer";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { ThemeProvider } from "@/context/ThemeContext";
+import { LanguageProvider } from "@/context/LanguageContext";
+import GlobalErrorListener from "@/component/GlobalErrorListener";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   variable: "--font-plus-jakarta-sans",
@@ -13,9 +15,17 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 export const metadata = {
-  title: "RentDesh | Find Your Perfect Rental Property in Bangladesh",
+  title: "Huurbaken | Direct Acquisition of Rented Homes & Buildings in Germany",
   description:
-    "Discover verified apartments, sublets, mess rooms, and commercial spaces for rent across Bangladesh. Find your next home easily with RentDesh.",
+    "Huurbaken is a German real estate company that buys rented houses and apartment buildings directly from property owners. Bilingual NL & EN.",
+  icons: {
+    icon: [
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/icon.svg", type: "image/svg+xml" },
+    ],
+    shortcut: "/favicon.svg",
+    apple: "/huurbaken-icon.svg",
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -32,7 +42,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             __html: `
               (function() {
                 try {
-                  var saved = localStorage.getItem('rentdesh-theme');
+                  var saved = localStorage.getItem('huurbaken-theme') || localStorage.getItem('rentdesh-theme');
                   var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
                   if (saved === 'dark' || (!saved && prefersDark)) {
                     document.documentElement.classList.add('dark');
@@ -43,15 +53,18 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           }}
         />
       </head>
-      <body className="min-h-full flex flex-col overflow-x-hidden bg-white dark:bg-[#0F1F1D] text-[#1C1C1E] dark:text-[#F3F4F6] transition-colors duration-300">
+      <body className="min-h-full flex flex-col overflow-x-hidden bg-white dark:bg-[#0B1A18] text-[#0B1A18] dark:text-[#FFFFFF] transition-colors duration-300">
         <ThemeProvider>
-          <Navbar />
-          
-          <main className="flex-1 w-full flex flex-col">
-            {children}
-          </main>
-          <Footer />
-          <ToastContainer position="bottom-right" autoClose={3000} />
+          <LanguageProvider>
+            <Navbar />
+            
+            <main className="flex-1 w-full flex flex-col">
+              {children}
+            </main>
+            <Footer />
+            <GlobalErrorListener />
+            <ToastContainer position="bottom-right" autoClose={3000} />
+          </LanguageProvider>
         </ThemeProvider>
       </body>
     </html>

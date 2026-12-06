@@ -18,8 +18,8 @@ export default function Loading() {
       </div>
       
       <div className="text-center z-10 relative">
-        <h2 className="text-2xl font-black text-[#1C1C1E] tracking-tight mb-2">RentDesh</h2>
-        <p className="text-[15px] font-semibold text-[#6B7280] animate-pulse">Loading amazing spaces for you...</p>
+        <h2 className="text-2xl font-black text-[#1C1C1E] tracking-tight mb-2">Huurbaken</h2>
+        <p className="text-[15px] font-semibold text-[#6B7280] animate-pulse">Loading German property portfolio...</p>
       </div>
     </div>
   );

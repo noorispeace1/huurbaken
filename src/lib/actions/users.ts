@@ -1,31 +1,25 @@
 'use server'
-import { headers } from "next/headers";
-import { auth } from "@/lib/auth";
 import { revalidatePath } from "next/cache";
-import { MongoClient, ObjectId } from "mongodb";
 
-export const updateUserRole = async (userId, role) => {
+const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "http://127.0.0.1:5000";
+
+export const updateUserRole = async (userId: string, role: string) => {
     try {
-        const client = new MongoClient(process.env.MONGO_DB_URI);
-        const db = client.db(process.env.AUTH_DB_NAME || "rent_desh_db");
-        const userCollection = db.collection("user");
+        const res = await fetch(`${baseUrl}/admin/users/${userId}/role`, {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ role }),
+        });
 
-        let query = { _id: userId };
-        try {
-            if (ObjectId.isValid(userId)) {
-                query = { _id: new ObjectId(userId) };
-            }
-        } catch (e) {}
-
-        const result = await userCollection.updateOne(
-            query,
-            { $set: { role: role } }
-        );
+        const data = await res.json();
+        if (!res.ok) {
+            return { success: false, error: data.error || "Failed to update role" };
+        }
 
         revalidatePath('/dashboard/admin/users');
-        return { success: true, modifiedCount: result.modifiedCount };
-    } catch (error) {
+        return { success: true, user: data.user };
+    } catch (error: any) {
         console.error("Error updating user role:", error);
         return { success: false, error: error.message };
     }
-}
+};

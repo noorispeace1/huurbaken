@@ -1,9 +1,9 @@
 import Link from "next/link";
 
 export const metadata = {
-  title: "Our Services | RentDesh — Bangladesh's Smart Rental Platform",
+  title: "How It Works | Huurbaken — Direct Acquisition of Rented Homes in Germany",
   description:
-    "Discover RentDesh's full suite of rental services — verified listings, property management, tenant screening, legal assistance, and more. Simplifying renting across Bangladesh.",
+    "Huurbaken buys rented houses and apartment buildings directly from owners across Germany — fast valuation, zero commission, and transparent notary closing.",
 };
 
 const services = [
@@ -13,7 +13,7 @@ const services = [
     title: "Verified Property Listings",
     subtitle: "Browse with confidence",
     description:
-      "Every property on RentDesh undergoes a strict multi-step verification process. We confirm ownership documents, physical inspections, and owner identity — so you never fall for a fake listing.",
+      "Every property on Huurbaken undergoes a structured due-diligence review. We verify Grundbuch records, existing leases, and rental yields — ensuring a fast, reliable closing.",
     features: [
       "Ownership document check",
       "Physical inspection report",
@@ -41,12 +41,12 @@ const services = [
       "Instant price-drop alerts",
       "Save & compare listings",
     ],
-    color: "#7C3AED",
-    colorRgb: "124,58,237",
-    gradTop: "linear-gradient(135deg, #7C3AED 0%, #A78BFA 100%)",
-    gradBorder1: "#7C3AED",
-    gradBorder2: "#A78BFA",
-    bg: "rgba(124,58,237,0.07)",
+    color: "#009282",
+    colorRgb: "0,146,130",
+    gradTop: "linear-gradient(135deg, #009282 0%, #007A6C 100%)",
+    gradBorder1: "#009282",
+    gradBorder2: "#0B1A18",
+    bg: "rgba(0,146,130,0.07)",
     iconType: "search",
   },
   {
@@ -62,12 +62,12 @@ const services = [
       "Application status tracking",
       "Direct landlord messaging",
     ],
-    color: "#0EA5E9",
-    colorRgb: "14,165,233",
-    gradTop: "linear-gradient(135deg, #0EA5E9 0%, #38BDF8 100%)",
-    gradBorder1: "#0EA5E9",
-    gradBorder2: "#38BDF8",
-    bg: "rgba(14,165,233,0.07)",
+    color: "#009282",
+    colorRgb: "0,146,130",
+    gradTop: "linear-gradient(135deg, #009282 0%, #0B1A18 100%)",
+    gradBorder1: "#009282",
+    gradBorder2: "#0B1A18",
+    bg: "rgba(0,146,130,0.07)",
     iconType: "tenant",
   },
   {
@@ -83,12 +83,12 @@ const services = [
       "Payment tracking & history",
       "Monthly analytics reports",
     ],
-    color: "#F59E0B",
-    colorRgb: "245,158,11",
-    gradTop: "linear-gradient(135deg, #F59E0B 0%, #FCD34D 100%)",
-    gradBorder1: "#F59E0B",
-    gradBorder2: "#FCD34D",
-    bg: "rgba(245,158,11,0.07)",
+    color: "#0B1A18",
+    colorRgb: "11,26,24",
+    gradTop: "linear-gradient(135deg, #0B1A18 0%, #009282 100%)",
+    gradBorder1: "#0B1A18",
+    gradBorder2: "#009282",
+    bg: "rgba(11,26,24,0.07)",
     iconType: "owner",
   },
   {
@@ -97,19 +97,19 @@ const services = [
     title: "Legal & Documentation Support",
     subtitle: "Stay protected, always",
     description:
-      "Navigating rental law in Bangladesh is complex. Our team assists with standardized rental agreements, dispute mediation, and document verification so both parties stay protected.",
+      "Navigating German tenancy and property transfer law (§ 566 BGB) requires precision. Our legal specialists coordinate notary drafts, tenant notifications, and clean handover.",
     features: [
       "Standard rental agreements",
       "Dispute mediation support",
       "Document attestation help",
       "Legal FAQ & guidance",
     ],
-    color: "#10B981",
-    colorRgb: "16,185,129",
-    gradTop: "linear-gradient(135deg, #10B981 0%, #6EE7B7 100%)",
-    gradBorder1: "#10B981",
-    gradBorder2: "#6EE7B7",
-    bg: "rgba(16,185,129,0.07)",
+    color: "#009282",
+    colorRgb: "0,146,130",
+    gradTop: "linear-gradient(135deg, #009282 0%, #007A6C 100%)",
+    gradBorder1: "#009282",
+    gradBorder2: "#0B1A18",
+    bg: "rgba(0,146,130,0.07)",
     iconType: "legal",
   },
   {
@@ -125,21 +125,21 @@ const services = [
       "Phone helpline available",
       "Dedicated support agents",
     ],
-    color: "#EF4444",
-    colorRgb: "239,68,68",
-    gradTop: "linear-gradient(135deg, #EF4444 0%, #FCA5A5 100%)",
-    gradBorder1: "#EF4444",
-    gradBorder2: "#FCA5A5",
-    bg: "rgba(239,68,68,0.07)",
+    color: "#0B1A18",
+    colorRgb: "11,26,24",
+    gradTop: "linear-gradient(135deg, #0B1A18 0%, #009282 100%)",
+    gradBorder1: "#0B1A18",
+    gradBorder2: "#009282",
+    bg: "rgba(11,26,24,0.07)",
     iconType: "phone",
   },
 ];
 
 const stats = [
-  { value: "10,000+", label: "Properties Listed", emoji: "🏠" },
-  { value: "25,000+", label: "Happy Tenants", emoji: "😊" },
-  { value: "8,000+", label: "Verified Owners", emoji: "✅" },
-  { value: "64", label: "Districts Covered", emoji: "📍" },
+  { value: "1,450+", label: "Rented Units Acquired", emoji: "🏠" },
+  { value: "320+", label: "Property Owners Served", emoji: "🤝" },
+  { value: "48h", label: "Valuation Turnaround", emoji: "✅" },
+  { value: "18+", label: "German Cities", emoji: "📍" },
 ];
 
 const howItWorks = [
@@ -215,12 +215,11 @@ function ServiceIcon({ type, color }: { type: string; color: string }) {
 
 export default function ServicesPage() {
   return (
-    <main className="min-h-screen">
+    <main className="min-h-screen w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-16 space-y-16">
 
-      {/* ── Hero ── */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#0B1A18] via-[#0d2320] to-[#061412] py-28 px-4">
-        <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-[#009282] opacity-10 rounded-full blur-[120px] pointer-events-none" />
-        <div className="absolute bottom-0 right-1/4 w-[400px] h-[400px] bg-[#7C3AED] opacity-8 rounded-full blur-[100px] pointer-events-none" />
+      {/* ── Hero (Contained inside 1200px frame, 3-color palette) ── */}
+      <section className="relative overflow-hidden bg-[#0B1A18] rounded-[32px] py-20 sm:py-24 px-6 sm:px-10 shadow-xl">
+        <div className="absolute top-0 left-1/4 w-[420px] h-[420px] bg-[#009282] opacity-15 rounded-full blur-[110px] pointer-events-none" />
         <div
           className="absolute inset-0 opacity-5 pointer-events-none"
           style={{
@@ -241,8 +240,7 @@ export default function ServicesPage() {
             </span>
           </h1>
           <p className="text-[#94A3B8] text-lg md:text-xl max-w-2xl mx-auto leading-relaxed mb-10">
-            RentDesh brings Bangladesh&apos;s rental ecosystem online — with tools built
-            for tenants, owners, and everyone in between.
+            Huurbaken buys rented houses and apartment buildings directly from owners across Germany — fast, discreet, and commission-free.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4">
             <Link
@@ -265,8 +263,8 @@ export default function ServicesPage() {
       </section>
 
       {/* ── Stats Bar ── */}
-      <section className="py-12 px-4">
-        <div className="max-w-[1100px] mx-auto grid grid-cols-2 md:grid-cols-4 gap-6">
+      <section>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
           {stats.map((s) => (
             <div
               key={s.label}
@@ -286,17 +284,17 @@ export default function ServicesPage() {
       </section>
 
       {/* ── Services Grid ── */}
-      <section className="py-24 px-4">
-        <div className="max-w-[1240px] mx-auto">
+      <section>
+        <div>
           <div className="text-center mb-16">
             <span className="inline-block text-[#009282] font-bold uppercase tracking-widest text-xs mb-3">
               What We Offer
             </span>
             <h2 className="text-3xl md:text-4xl font-black text-[#1C1C1E] tracking-tight mb-4">
-              Services Built for Bangladesh
+              Services Built for German Property Owners
             </h2>
             <p className="text-[#6B7280] text-[15px] max-w-xl mx-auto leading-relaxed">
-              A complete suite of tools and support systems designed specifically for the unique needs of the Bangladeshi rental market.
+              A complete direct-acquisition process designed specifically for landlords selling tenanted homes and apartment blocks in Germany.
             </p>
           </div>
 
@@ -311,7 +309,7 @@ export default function ServicesPage() {
                   "--svc-hover-shadow": `rgba(${service.colorRgb},0.20)`,
                   "--svc-hover-shadow-sm": `rgba(${service.colorRgb},0.11)`,
                   boxShadow: "0 2px 16px rgba(0,0,0,0.05), 0 1px 3px rgba(0,0,0,0.04)",
-                }}
+                } as React.CSSProperties}
               >
                 {/* ── Gradient top accent bar ── */}
                 <div
@@ -408,14 +406,14 @@ export default function ServicesPage() {
       </section>
 
       {/* ── How It Works ── */}
-      <section className="py-24 px-4">
-        <div className="max-w-[1100px] mx-auto">
+      <section>
+        <div>
           <div className="text-center mb-16">
             <span className="inline-block text-[#009282] font-bold uppercase tracking-widest text-xs mb-3">
               Simple Process
             </span>
             <h2 className="text-3xl md:text-4xl font-black text-[#1C1C1E] tracking-tight mb-4">
-              How RentDesh Works
+              How Huurbaken Works
             </h2>
             <p className="text-[#6B7280] text-[15px] max-w-xl mx-auto">
               Getting your perfect rental is easier than you think. Here&apos;s how it works in just four steps.
@@ -468,8 +466,8 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* ── CTA ── */}
-      <section className="py-24 px-4 relative overflow-hidden bg-gradient-to-br from-[#009282] to-[#007a6d]">
+      {/* ── CTA (Contained inside 1200px frame) ── */}
+      <section className="py-16 sm:py-20 px-6 sm:px-10 rounded-[32px] relative overflow-hidden bg-[#009282] shadow-xl">
         <div
           className="absolute inset-0 opacity-10 pointer-events-none"
           style={{
@@ -480,10 +478,10 @@ export default function ServicesPage() {
         <div className="absolute top-0 right-0 w-96 h-96 bg-white opacity-5 rounded-full blur-[80px] translate-x-1/2 -translate-y-1/2 pointer-events-none" />
         <div className="relative max-w-[750px] mx-auto text-center">
           <h2 className="text-3xl md:text-4xl font-black text-white mb-5 leading-tight tracking-tight">
-            Ready to Find Your Next Home in Bangladesh?
+            Ready to Sell Your Rented Property in Germany?
           </h2>
           <p className="text-white/80 text-lg mb-10 leading-relaxed">
-            Join thousands of happy tenants and owners who trust RentDesh for a seamless, stress-free rental experience.
+            Submit your property details today and receive a confidential, commission-free offer from Huurbaken within 48 hours.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4">
             <Link

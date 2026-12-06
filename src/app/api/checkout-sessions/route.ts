@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { headers } from 'next/headers'
-import { stripe } from '../../../lib/stripe'
+import { getStripe } from '../../../lib/stripe'
 
 export async function POST(request: NextRequest) {
   try {
@@ -19,14 +19,15 @@ export async function POST(request: NextRequest) {
       const cancel_url = isSubscription
         ? `${origin}/dashboard/subscription?payment_cancelled=true`
         : `${origin}/dashboard/tenant/my-bookings?payment_cancelled=true`;
+      const stripe = getStripe();
       const session = await stripe.checkout.sessions.create({
         customer_email: email,
         line_items: [
           {
             price_data: {
-              currency: 'bdt',
+              currency: 'eur',
               product_data: {
-                name: propertyTitle || 'RentDesh Service',
+                name: propertyTitle || 'Huurbaken Service',
                 description: isSubscription ? 'Owner Subscription Plan' : `Booking for ${propertyTitle || 'Property'}`,
               },
               unit_amount: Math.round(Number(String(monthlyRent || 0).replace(/,/g, '')) * 100) || 0,

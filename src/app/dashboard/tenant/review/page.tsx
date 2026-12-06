@@ -4,6 +4,8 @@ import React, { useState, useEffect } from 'react';
 import { useSession } from '@/lib/auth-client';
 import { toast } from 'react-toastify';
 import { fetchUserBookings } from '@/lib/actions/booking';
+import DashboardSpinner from '@/component/dashboard/DashboardSpinner';
+import { extractZodErrors, reviewFormSchema } from '@/lib/validations';
 
 export default function ReviewPage() {
   const { data: session, isPending: sessionLoading } = useSession();
@@ -58,8 +60,13 @@ export default function ReviewPage() {
   };
 
   const handleSubmitReview = async () => {
-    if (!reviewText.trim()) {
-      toast.error("Please enter a review.");
+    const parsed = extractZodErrors(reviewFormSchema, {
+      propertyId: selectedBooking?.propertyId || "",
+      rating,
+      reviewText,
+    });
+    if (!parsed.success) {
+      toast.error(parsed.firstError);
       return;
     }
 
@@ -91,12 +98,7 @@ export default function ReviewPage() {
   };
 
   if (sessionLoading || loading) {
-    return (
-      <div className="w-full max-w-[1200px] mx-auto p-4 sm:p-6 lg:p-8 min-h-[400px] flex flex-col items-center justify-center">
-        <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#009282] to-[#00b8a4] animate-pulse shadow-lg mb-4" />
-        <p className="text-[#9CA3AF] text-sm font-medium">Loading your bookings...</p>
-      </div>
-    );
+    return <DashboardSpinner variant="section" label="Loading your reviews & bookings..." />;
   }
 
   if (!session) {

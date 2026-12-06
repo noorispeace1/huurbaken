@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { toast } from 'react-hot-toast'; // or react-toastify, let me use standard fetch error handling
 
 import { useSession } from '@/lib/auth-client';
+import DashboardSpinner from '@/component/dashboard/DashboardSpinner';
 
 export default function PropertiesPage() {
   const { data: session } = useSession();
@@ -136,16 +137,11 @@ export default function PropertiesPage() {
   };
 
   if (loading) {
-    return (
-      <div className="w-full h-[calc(100vh-100px)] flex items-center justify-center flex-col">
-        <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#009282] to-[#00b8a4] animate-pulse shadow-lg mb-4" />
-        <p className="text-[#9CA3AF] text-sm font-medium">Loading properties...</p>
-      </div>
-    );
+    return <DashboardSpinner variant="section" label="Loading properties..." />;
   }
 
   return (
-    <div className="w-full max-w-[1200px] mx-auto p-4 sm:p-6 lg:p-8 relative">
+    <div className="w-full max-w-[1600px] mx-auto pb-8 relative">
       {/* Header */}
       <div className="flex justify-between items-center mb-8">
         <div>
@@ -208,7 +204,7 @@ export default function PropertiesPage() {
                     </p>
                     
                     <div className="text-[#009282] font-bold text-xl mb-5">
-                      ৳{property.monthlyRent || property.price || 0} <span className="text-xs text-gray-500 font-medium">/mo</span>
+                      €{property.monthlyRent || property.price || 0} <span className="text-xs text-gray-500 font-medium">/mo</span>
                     </div>
                     
                     {/* Actions */}
@@ -310,13 +306,13 @@ export default function PropertiesPage() {
                     onChange={handleFormChange}
                     required
                     className="w-full bg-[#13192b] border border-gray-700 rounded-lg px-4 py-2.5 text-white text-sm focus:outline-none focus:border-[#009282] focus:ring-1 focus:ring-[#009282] transition-colors"
-                    placeholder="E.g. Dhaka, Bangladesh"
+                    placeholder="E.g. Berlin, Germany"
                   />
                 </div>
                 
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-sm font-medium text-gray-300 mb-1.5">Monthly Rent (৳)</label>
+                    <label className="block text-sm font-medium text-gray-300 mb-1.5">Monthly Rent (€)</label>
                     <input 
                       type="number" 
                       name="monthlyRent"

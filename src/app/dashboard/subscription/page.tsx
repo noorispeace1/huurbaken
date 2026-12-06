@@ -5,6 +5,7 @@ import { useSession } from '@/lib/auth-client';
 import { useSearchParams, useRouter } from 'next/navigation';
 import { toast } from 'react-toastify';
 import { CreditCard, CheckCircle2, ShieldCheck, Zap } from 'lucide-react';
+import DashboardSpinner from '@/component/dashboard/DashboardSpinner';
 
 function SubscriptionPage() {
   const { data: session, isPending: sessionLoading } = useSession();
@@ -71,7 +72,7 @@ function SubscriptionPage() {
         },
         body: JSON.stringify({
           propertyId: `sub_${selectedPlan}`,
-          propertyTitle: `RentDesh - ${planDetails.name}`,
+          propertyTitle: `Huurbaken - ${planDetails.name}`,
           monthlyRent: planDetails.price,
           userName: session.user.name || 'Subscriber',
           email: session.user.email,
@@ -101,12 +102,7 @@ function SubscriptionPage() {
   };
 
   if (sessionLoading) {
-    return (
-      <div className="min-h-[70vh] flex flex-col items-center justify-center p-4">
-        <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#009282] to-[#00b8a4] animate-pulse shadow-lg mb-4" />
-        <p className="text-[#9CA3AF] text-sm font-medium">Loading subscription details...</p>
-      </div>
-    );
+    return <DashboardSpinner variant="section" label="Loading subscription details..." />;
   }
 
   if (!session) {
@@ -190,7 +186,7 @@ function SubscriptionPage() {
                 )}
               </div>
               <div className="flex items-baseline gap-1 mt-6">
-                <span className="text-3xl font-black text-gray-900">৳{plans.basic.price}</span>
+                <span className="text-3xl font-black text-gray-900">€{plans.basic.price}</span>
                 <span className="text-gray-500 text-xs font-semibold">/ month</span>
               </div>
             </div>
@@ -217,7 +213,7 @@ function SubscriptionPage() {
                 )}
               </div>
               <div className="flex items-baseline gap-1 mt-6">
-                <span className="text-3xl font-black text-gray-900">৳{plans.premium.price}</span>
+                <span className="text-3xl font-black text-gray-900">€{plans.premium.price}</span>
                 <span className="text-gray-500 text-xs font-semibold">/ month</span>
               </div>
             </div>
@@ -257,7 +253,7 @@ function SubscriptionPage() {
                 <label className="text-[11px] font-bold text-gray-500 uppercase tracking-wider">Contact Number</label>
                 <input
                   type="text"
-                  placeholder="01XXXXXXXXX"
+                  placeholder="+49 170 1234567"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   required
@@ -286,7 +282,7 @@ function SubscriptionPage() {
               className="w-full bg-[#009282] hover:bg-[#007A6C] disabled:opacity-50 text-white py-3.5 rounded-2xl text-[15px] font-bold transition-all shadow-[0_8px_20px_rgba(0,146,130,0.2)] flex items-center justify-center gap-2 cursor-pointer"
             >
               <CreditCard className="w-5 h-5" />
-              {loading ? "Initializing Secure Gateway..." : `Pay ৳${plans[selectedPlan].price} & Subscribe`}
+              {loading ? "Initializing Secure Gateway..." : `Pay €${plans[selectedPlan].price} & Subscribe`}
             </button>
 
           </form>
@@ -302,7 +298,7 @@ function SubscriptionPage() {
 
           <div className="py-4 border-y border-gray-100 flex justify-between items-center">
             <span className="font-semibold text-gray-700 text-sm">{plans[selectedPlan].name}</span>
-            <span className="font-black text-gray-900 text-lg">৳{plans[selectedPlan].price} <span className="text-xs text-gray-400 font-normal">/mo</span></span>
+            <span className="font-black text-gray-900 text-lg">€{plans[selectedPlan].price} <span className="text-xs text-gray-400 font-normal">/mo</span></span>
           </div>
 
           <ul className="space-y-3">
@@ -330,12 +326,7 @@ function SubscriptionPage() {
 
 export default function SubscriptionPageWrapper() {
   return (
-    <Suspense fallback={
-      <div className="min-h-[70vh] flex flex-col items-center justify-center p-4">
-        <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#009282] to-[#00b8a4] animate-pulse shadow-lg mb-4" />
-        <p className="text-[#9CA3AF] text-sm font-medium">Loading checkout...</p>
-      </div>
-    }>
+    <Suspense fallback={<DashboardSpinner variant="section" label="Loading checkout..." />}>
       <SubscriptionPage />
     </Suspense>
   );

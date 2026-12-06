@@ -4,7 +4,13 @@ import React, { useState, useEffect } from "react";
 import { useSession } from "@/lib/auth-client";
 import { toast } from "react-toastify";
 
-export default function FavoriteButton({ propertyId, initialIsFavorited, onToggle }) {
+interface FavoriteButtonProps {
+  propertyId: string;
+  initialIsFavorited?: boolean;
+  onToggle?: (propertyId: string, isFavorited: boolean) => void;
+}
+
+export default function FavoriteButton({ propertyId, initialIsFavorited = false, onToggle }: FavoriteButtonProps) {
   const { data: session } = useSession();
   const [isFavorited, setIsFavorited] = useState(initialIsFavorited);
   const [loading, setLoading] = useState(false);

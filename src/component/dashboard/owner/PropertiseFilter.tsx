@@ -3,7 +3,20 @@
 import React, { useState, useEffect } from 'react';
 import { MapPin, Home, DollarSign, Search, X } from 'lucide-react';
 
-export default function PropertiseFilter({ onFilter, onClear, initialFilters = {} }) {
+interface PropertyFilterValues {
+  location?: string;
+  propertyType?: string;
+  minPrice?: string;
+  maxPrice?: string;
+}
+
+interface PropertiseFilterProps {
+  onFilter: (filters: PropertyFilterValues) => void;
+  onClear?: () => void;
+  initialFilters?: PropertyFilterValues;
+}
+
+export default function PropertiseFilter({ onFilter, onClear, initialFilters = {} }: PropertiseFilterProps) {
   const [location, setLocation] = useState(initialFilters.location || '');
   const [propertyType, setPropertyType] = useState(initialFilters.propertyType || '');
   const [minPrice, setMinPrice] = useState(initialFilters.minPrice || '');

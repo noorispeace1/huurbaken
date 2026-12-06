@@ -29,14 +29,14 @@ const StatCard = ({ label, value, sub, icon, textColor, bg, badge, badgeColor, t
 );
 
 // ── Custom Tooltip ────────────────────────────────────────────────────────────
-const CustomTooltip = ({ active, payload, label }) => {
+const CustomTooltip = ({ active, payload, label }: { active?: boolean; payload?: any[]; label?: string }) => {
   if (active && payload && payload.length) {
     return (
       <div className="bg-white border border-[#F3F4F6] rounded-xl shadow-lg px-4 py-3 text-sm">
         <p className="font-bold text-[#374151] mb-1">{label}</p>
         {payload.map((p) => (
           <p key={p.name} style={{ color: p.color }} className="font-semibold">
-            {p.name}: ৳{(p.value / 1000).toFixed(0)}k
+            {p.name}: €{(p.value / 1000).toFixed(1)}k
           </p>
         ))}
       </div>
@@ -82,10 +82,10 @@ const OwnerDashboard = () => {
   const { data: session } = useSession();
 
   const stats = [
-    { label: "Total Properties", value: "8", sub: "6 occupied · 2 vacant", icon: "🏢", textColor: "text-indigo-600", bg: "bg-indigo-50", badge: "Portfolio", badgeColor: "bg-indigo-100 text-indigo-600", trend: 12 },
-    { label: "Monthly Revenue", value: "৳1,24,000", sub: "vs ৳1,10,000 last month", icon: "💰", textColor: "text-emerald-600", bg: "bg-emerald-50", badge: "Record", badgeColor: "bg-emerald-100 text-emerald-700", trend: 13 },
-    { label: "Active Tenants", value: "11", sub: "0 overdue payments", icon: "👥", textColor: "text-blue-600", bg: "bg-blue-50", badge: "All Paid", badgeColor: "bg-blue-100 text-blue-600", trend: 5 },
-    { label: "New Applications", value: "4", sub: "Needs your review", icon: "📋", textColor: "text-amber-600", bg: "bg-amber-50", badge: "Review", badgeColor: "bg-amber-100 text-amber-700", trend: null },
+    { label: "Total Properties", value: "8", sub: "6 occupied · 2 vacant", icon: "🏢", textColor: "text-[#0B1A18]", bg: "bg-[#009282]/10", badge: "Portfolio", badgeColor: "bg-[#009282]/10 text-[#009282]", trend: 12 },
+    { label: "Monthly Revenue", value: "€12,400", sub: "vs €11,000 last month", icon: "💰", textColor: "text-[#009282]", bg: "bg-[#009282]/10", badge: "Record", badgeColor: "bg-[#009282]/10 text-[#009282]", trend: 13 },
+    { label: "Active Tenants", value: "11", sub: "0 overdue payments", icon: "👥", textColor: "text-[#0B1A18]", bg: "bg-[#0B1A18]/5", badge: "All Paid", badgeColor: "bg-[#009282]/10 text-[#009282]", trend: 5 },
+    { label: "New Applications", value: "4", sub: "Needs your review", icon: "📋", textColor: "text-[#009282]", bg: "bg-[#009282]/10", badge: "Review", badgeColor: "bg-[#0B1A18]/10 text-[#0B1A18]", trend: null },
   ];
 
   const revenueData = [
@@ -107,10 +107,10 @@ const OwnerDashboard = () => {
   ];
 
   const applications = [
-    { name: "Rafiq Ahmed", property: "2 BHK – Gulshan", date: "Jun 17", status: "New", statusColor: "bg-blue-100 text-blue-600" },
-    { name: "Sumaiya Islam", property: "Studio – Banani", date: "Jun 16", status: "Reviewing", statusColor: "bg-amber-100 text-amber-600" },
-    { name: "Kamal Hossain", property: "3 BHK – Dhanmondi", date: "Jun 15", status: "Shortlisted", statusColor: "bg-indigo-100 text-indigo-600" },
-    { name: "Priya Das", property: "Studio – Banani", date: "Jun 14", status: "Rejected", statusColor: "bg-red-100 text-red-600" },
+    { name: "Lukas Weber", property: "Berlin Mitte Building", date: "Nov 17", status: "New", statusColor: "bg-blue-100 text-blue-600" },
+    { name: "Anna Mueller", property: "Hamburg Eppendorf", date: "Nov 16", status: "Reviewing", statusColor: "bg-amber-100 text-amber-600" },
+    { name: "Jonas Schmidt", property: "Munich Schwabing", date: "Nov 15", status: "Shortlisted", statusColor: "bg-indigo-100 text-indigo-600" },
+    { name: "Sophia van Dijk", property: "Cologne Ehrenfeld", date: "Nov 14", status: "Rejected", statusColor: "bg-red-100 text-red-600" },
   ];
 
   const [properties, setProperties] = useState([]);
@@ -128,7 +128,7 @@ const OwnerDashboard = () => {
             image: p.imageUrl || "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?q=80&w=200&auto=format&fit=crop",
             title: p.title || "Untitled Property",
             location: p.location || "Location not provided",
-            price: `৳${p.monthlyRent || 0}/mo`,
+            price: `€${p.monthlyRent || 0}/mo`,
             status: "Available",
             statusColor: "bg-emerald-100 text-emerald-700",
           }));
@@ -142,10 +142,10 @@ const OwnerDashboard = () => {
   }, []);
 
   return (
-    <div className="max-w-6xl mx-auto flex flex-col gap-7">
+    <div className="max-w-[1600px] w-full mx-auto flex flex-col gap-7 pb-8">
 
       {/* Welcome Banner */}
-      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#3730A3] via-[#4338CA] to-[#6366F1] p-6 sm:p-8 text-white shadow-[0_8px_32px_rgba(55,48,163,0.25)]">
+      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#0B1A18] via-[#0F2623] to-[#009282] p-6 sm:p-8 text-white shadow-lg">
         <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full -translate-y-1/3 translate-x-1/4 blur-3xl pointer-events-none" />
         <div className="relative z-10 flex flex-col sm:flex-row sm:items-end justify-between gap-5">
           <div>
@@ -202,7 +202,7 @@ const OwnerDashboard = () => {
               </defs>
               <CartesianGrid strokeDasharray="3 3" stroke="#F3F4F6" vertical={false} />
               <XAxis dataKey="month" tick={{ fontSize: 11, fill: "#9CA3AF" }} axisLine={false} tickLine={false} />
-              <YAxis tick={{ fontSize: 11, fill: "#9CA3AF" }} axisLine={false} tickLine={false} tickFormatter={(v) => `৳${v / 1000}k`} />
+              <YAxis tick={{ fontSize: 11, fill: "#9CA3AF" }} axisLine={false} tickLine={false} tickFormatter={(v) => `€${v / 1000}k`} />
               <Tooltip content={<CustomTooltip />} />
               <Area type="monotone" dataKey="target" name="Target" stroke="#009282" strokeWidth={2} strokeDasharray="4 4" fill="url(#colorTarget)" dot={false} />
               <Area type="monotone" dataKey="revenue" name="Revenue" stroke="#6366F1" strokeWidth={2.5} fill="url(#colorRevenue)" dot={{ r: 4, fill: "#6366F1", strokeWidth: 0 }} activeDot={{ r: 6 }} />
@@ -262,7 +262,7 @@ const OwnerDashboard = () => {
               <p className="text-[10px] text-[#9CA3AF]">Occupancy</p>
             </div>
             <div className="text-center p-3 bg-[#F9FAFB] rounded-xl">
-              <p className="text-lg font-bold text-emerald-600">৳1.2L</p>
+              <p className="text-lg font-bold text-emerald-600">€12.4k</p>
               <p className="text-[10px] text-[#9CA3AF]">This Month</p>
             </div>
           </div>

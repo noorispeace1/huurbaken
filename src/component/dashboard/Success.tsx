@@ -5,6 +5,7 @@ import { useSearchParams, useRouter } from 'next/navigation';
 import { toast } from 'react-toastify';
 import Link from 'next/link';
 import { CheckCircle, ArrowRight, Home, Receipt, FileText } from 'lucide-react';
+import { sendWeb3FormsNotification } from '@/lib/web3forms';
 
 const Success = () => {
   const searchParams = useSearchParams();
@@ -69,7 +70,27 @@ const Success = () => {
               }),
             });
             if (res.ok) {
-              toast.success("Payment Successful! Booking saved to your history.");
+              if (email) {
+                await sendWeb3FormsNotification({
+                  role: "Tenant",
+                  eventType: "TENANT_BOOKING_PAID",
+                  senderName: userName || email,
+                  senderEmail: email,
+                  recipientEmail: email,
+                  subject: `[Huurbaken] Booking Payment Confirmed — ${propertyTitle || "Property"}`,
+                  heading: "Booking & Payment Confirmed!",
+                  badge: "Huurbaken Payment Receipt",
+                  message: [
+                    `Thank you ${userName || "Tenant"}!`,
+                    `Your booking payment of €${monthlyRent || 0} for "${propertyTitle || "Property"}" has been confirmed.`,
+                    `Transaction ID: ${transactionId}`,
+                    bookingDate ? `Date: ${bookingDate}` : "",
+                  ]
+                    .filter(Boolean)
+                    .join("\n"),
+                });
+              }
+              toast.success("Payment Successful! Booking saved & confirmation email sent.");
               setIsSaved(true);
             }
           } catch (err) {
@@ -131,7 +152,7 @@ const Success = () => {
               <div className="flex justify-between items-center pt-2">
                 <span className="text-[#6B7280] font-medium">Amount Paid</span>
                 <span className="text-[24px] font-black text-[#009282]">
-                  {monthlyRent ? `৳${monthlyRent}` : "Paid in Full"}
+                  {monthlyRent ? `€${monthlyRent}` : "Paid in Full"}
                 </span>
               </div>
             </div>

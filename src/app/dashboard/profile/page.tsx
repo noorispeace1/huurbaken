@@ -3,6 +3,8 @@
 import React, { useState } from "react";
 import { useSession } from "@/lib/auth-client";
 import { toast } from "react-toastify";
+import DashboardSpinner from "@/component/dashboard/DashboardSpinner";
+import { extractZodErrors, profileFormSchema } from "@/lib/validations";
 
 export default function ProfilePage() {
   const { data: session, isPending } = useSession();
@@ -27,11 +29,7 @@ export default function ProfilePage() {
   }, [session]);
 
   if (isPending) {
-    return (
-      <div className="flex items-center justify-center min-h-[400px]">
-        <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#009282] to-[#00b8a4] animate-pulse shadow-lg" />
-      </div>
-    );
+    return <DashboardSpinner variant="section" label="Loading profile..." />;
   }
 
   if (!session?.user) {
@@ -66,7 +64,11 @@ export default function ProfilePage() {
 
   const handleSave = (e) => {
     e.preventDefault();
-    // Simulate API call
+    const parsed = extractZodErrors(profileFormSchema, formData);
+    if (!parsed.success) {
+      toast.error(parsed.firstError);
+      return;
+    }
     toast.success("Profile updated successfully!");
     setIsEditing(false);
   };
@@ -94,11 +96,11 @@ export default function ProfilePage() {
             </div>
             {isEditing && (
               <button className="absolute bottom-2 right-2 p-2 bg-white rounded-xl shadow-md text-[#374151] hover:text-[#009282] transition-colors">
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 16a1 1 0 011-1h16a1 1 0 011 1v3a1 1 0 01-1 1H4a1 1 0 01-1-1v-3z"/><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 14v-8m0 0l-3 3m3-3l3 3"/></svg>
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 16a1 1 0 011-1h16a1 1 0 011 1v3a1 1 0 01-1 1H4a1 1 0 01-1-1v-3z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 14v-8m0 0l-3 3m3-3l3 3" /></svg>
               </button>
             )}
           </div>
-          
+
           <div className="flex-1 pb-2 w-full">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
@@ -110,15 +112,15 @@ export default function ProfilePage() {
                   {role} Account
                 </span>
                 {!isEditing ? (
-                  <button 
+                  <button
                     onClick={() => setIsEditing(true)}
                     className="px-5 py-2 rounded-xl bg-[#F3F4F6] text-[#374151] font-semibold hover:bg-[#E5E7EB] transition-colors shadow-sm flex items-center gap-2"
                   >
-                    <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                    <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7" /><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z" /></svg>
                     Edit Profile
                   </button>
                 ) : (
-                  <button 
+                  <button
                     onClick={() => setIsEditing(false)}
                     className="px-5 py-2 rounded-xl bg-red-50 text-red-600 font-semibold hover:bg-red-100 transition-colors shadow-sm flex items-center gap-2"
                   >
@@ -135,7 +137,7 @@ export default function ProfilePage() {
           <div className="lg:col-span-2 space-y-8">
             <div>
               <h2 className="text-xl font-bold text-[#1C1C1E] mb-5 flex items-center gap-2">
-                <svg className="w-5 h-5 text-[#9CA3AF]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                <svg className="w-5 h-5 text-[#9CA3AF]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" /><circle cx="12" cy="7" r="4" /></svg>
                 Personal Information
               </h2>
               {isEditing ? (
@@ -143,19 +145,19 @@ export default function ProfilePage() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div className="space-y-1.5">
                       <label className="text-sm font-semibold text-[#374151]">Full Name</label>
-                      <input 
-                        type="text" 
+                      <input
+                        type="text"
                         value={formData.name}
-                        onChange={(e) => setFormData({...formData, name: e.target.value})}
+                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                         className="w-full px-4 py-3 rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] focus:bg-white focus:ring-2 focus:ring-[#009282]/20 focus:border-[#009282] outline-none transition-all text-[#1C1C1E] font-medium"
                       />
                     </div>
                     <div className="space-y-1.5">
                       <label className="text-sm font-semibold text-[#374151]">Phone Number</label>
-                      <input 
-                        type="tel" 
+                      <input
+                        type="tel"
                         value={formData.phone}
-                        onChange={(e) => setFormData({...formData, phone: e.target.value})}
+                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                         placeholder="+880 1XXX-XXXXXX"
                         className="w-full px-4 py-3 rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] focus:bg-white focus:ring-2 focus:ring-[#009282]/20 focus:border-[#009282] outline-none transition-all text-[#1C1C1E] font-medium"
                       />
@@ -163,26 +165,26 @@ export default function ProfilePage() {
                   </div>
                   <div className="space-y-1.5">
                     <label className="text-sm font-semibold text-[#374151]">Address</label>
-                    <input 
-                      type="text" 
+                    <input
+                      type="text"
                       value={formData.address}
-                      onChange={(e) => setFormData({...formData, address: e.target.value})}
-                      placeholder="e.g. Dhaka, Bangladesh"
+                      onChange={(e) => setFormData({ ...formData, address: e.target.value })}
+                      placeholder="e.g. Berlin, Germany"
                       className="w-full px-4 py-3 rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] focus:bg-white focus:ring-2 focus:ring-[#009282]/20 focus:border-[#009282] outline-none transition-all text-[#1C1C1E] font-medium"
                     />
                   </div>
                   <div className="space-y-1.5">
                     <label className="text-sm font-semibold text-[#374151]">Bio / About</label>
-                    <textarea 
-                      rows="4"
+                    <textarea
+                      rows={4}
                       value={formData.bio}
-                      onChange={(e) => setFormData({...formData, bio: e.target.value})}
+                      onChange={(e) => setFormData({ ...formData, bio: e.target.value })}
                       placeholder="Tell us a little about yourself..."
                       className="w-full px-4 py-3 rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] focus:bg-white focus:ring-2 focus:ring-[#009282]/20 focus:border-[#009282] outline-none transition-all text-[#1C1C1E] font-medium resize-none"
                     ></textarea>
                   </div>
                   <div className="pt-4 flex justify-end">
-                    <button 
+                    <button
                       type="submit"
                       className={`px-8 py-3 rounded-xl text-white font-bold shadow-md hover:shadow-lg transition-all hover:-translate-y-0.5 bg-gradient-to-r ${getGradientStyle(role)}`}
                     >
@@ -221,14 +223,14 @@ export default function ProfilePage() {
               <h3 className="text-sm font-bold text-[#9CA3AF] uppercase tracking-wider mb-5">Account Status</h3>
               <div className="flex items-center gap-4 mb-6">
                 <div className="w-12 h-12 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600">
-                  <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                  <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14" /><polyline points="22 4 12 14.01 9 11.01" /></svg>
                 </div>
                 <div>
                   <p className="text-[#1C1C1E] font-bold">Active</p>
                   <p className="text-[#6B7280] text-sm font-medium">Verified Account</p>
                 </div>
               </div>
-              
+
               <div className="space-y-4">
                 <div className="flex justify-between items-center py-2 border-b border-[#E5E7EB]">
                   <span className="text-[#6B7280] font-medium">Member Since</span>
@@ -251,7 +253,7 @@ export default function ProfilePage() {
 
             <div className="bg-gradient-to-br from-[#1C1C1E] to-[#2D2D30] rounded-2xl p-6 text-white shadow-lg relative overflow-hidden">
               <div className="absolute top-0 right-0 p-4 opacity-10">
-                <svg className="w-24 h-24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                <svg className="w-24 h-24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" /></svg>
               </div>
               <h3 className="text-lg font-bold mb-2 relative z-10">Need Help?</h3>
               <p className="text-[#9CA3AF] text-sm mb-5 relative z-10">Contact support for any issues regarding your account.</p>

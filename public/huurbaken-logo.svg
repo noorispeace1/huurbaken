@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 76" width="340" height="76" fill="none">
+  <defs>
+    <linearGradient id="hb-logo-emerald" x1="12" y1="12" x2="62" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00B09D" />
+      <stop offset="60%" stop-color="#009282" />
+      <stop offset="100%" stop-color="#006D61" />
+    </linearGradient>
+  </defs>
+
+  <!-- Transparent Home-Rent Icon Mark -->
+  <path
+    d="M46 21V15.5H52V26"
+    stroke="url(#hb-logo-emerald)"
+    stroke-width="4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M12 33.5L36 13L60 33.5"
+    stroke="url(#hb-logo-emerald)"
+    stroke-width="4.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M19 31.5V52C19 54.2091 20.7909 56 23 56H49C51.2091 56 53 54.2091 53 52V31.5"
+    stroke="url(#hb-logo-emerald)"
+    stroke-width="4.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M29.5 34C31.2 32 33.5 30.8 36 30.8C38.5 30.8 40.8 32 42.5 34"
+    stroke="url(#hb-logo-emerald)"
+    stroke-width="3.2"
+    stroke-linecap="round"
+  />
+  <path
+    d="M30.5 56V43.5C30.5 40.4624 32.9624 38 36 38C39.0376 38 41.5 40.4624 41.5 43.5V56"
+    fill="#009282"
+    fill-opacity="0.16"
+    stroke="url(#hb-logo-emerald)"
+    stroke-width="3.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <circle cx="36" cy="45.5" r="2.5" fill="#009282" />
+
+  <!-- Wordmark -->
+  <text
+    x="78"
+    y="44"
+    font-family="'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif"
+    font-size="33"
+    font-weight="800"
+    letter-spacing="-0.8"
+    fill="#0B1A18"
+  >
+    Huur<tspan fill="#009282">baken</tspan>
+  </text>
+
+  <!-- Subtitle -->
+  <text
+    x="80"
+    y="60"
+    font-family="'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif"
+    font-size="10.5"
+    font-weight="700"
+    letter-spacing="2.4"
+    fill="#64748B"
+  >
+    HOME &amp; RENTAL PROPERTIES
+  </text>
+</svg>

@@ -15,7 +15,7 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
 
   // On mount, read from localStorage
   useEffect(() => {
-    const saved = localStorage.getItem("rentdesh-theme");
+    const saved = localStorage.getItem("huurbaken-theme") || localStorage.getItem("rentdesh-theme");
     const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
     const initial = saved || (systemDark ? "dark" : "light");
     setTheme(initial);
@@ -26,7 +26,7 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
   const toggleTheme = () => {
     const next = theme === "light" ? "dark" : "light";
     setTheme(next);
-    localStorage.setItem("rentdesh-theme", next);
+    localStorage.setItem("huurbaken-theme", next);
     document.documentElement.classList.toggle("dark", next === "dark");
   };
 

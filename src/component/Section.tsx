@@ -1,400 +1,434 @@
 "use client";
 
-import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
-import { Building2, Users, MapPin, ShieldCheck, Star, ArrowRight, Award, Shield, Clock, BadgeCheck, Headphones } from 'lucide-react';
+import React from "react";
+import Link from "next/link";
+import {
+  ArrowRight,
+  Award,
+  BadgeCheck,
+  Building,
+  Building2,
+  CheckCircle2,
+  ChevronRight,
+  FileCheck2,
+  FileText,
+  Home,
+  LayoutDashboard,
+  SearchCheck,
+  Send,
+  ShieldCheck,
+  Sparkles,
+  UserCheck,
+} from "lucide-react";
+import { useLanguage } from "@/context/LanguageContext";
 
-const fadeIn = {
-  hidden: { opacity: 0, y: 40 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } }
-};
-
-const staggerContainer = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.15
-    }
-  }
-};
-
-const stats = [
-  { id: 1, name: 'Active Properties', value: '2,500+', icon: Building2 },
-  { id: 2, name: 'Happy Tenants', value: '10,000+', icon: Users },
-  { id: 3, name: 'Cities Covered', value: '15+', icon: MapPin },
-  { id: 4, name: 'Trusted Owners', value: '500+', icon: ShieldCheck },
+const houseCities = [
+  "Berlin",
+  "Munich",
+  "Hamburg",
+  "Frankfurt",
+  "Cologne",
+  "Stuttgart",
+  "Düsseldorf",
+  "Leipzig",
+  "Dresden",
+  "Bremen",
+  "Bonn",
+  "Münster",
 ];
 
-const locations = [
-  {
-    id: 1,
-    name: 'Dhaka',
-    properties: '1,240 Properties',
-    image: '/locations/dhaka.png',
-  },
-  {
-    id: 2,
-    name: 'Chittagong',
-    properties: '850 Properties',
-    image: '/locations/chittagong.png',
-  },
-  {
-    id: 3,
-    name: 'Sylhet',
-    properties: '420 Properties',
-    image: '/locations/sylhet.png',
-  },
-  {
-    id: 4,
-    name: "Cox's Bazar",
-    properties: '310 Properties',
-    image: '/locations/coxs_bazar.png',
-  },
+const germanStates = [
+  "Baden-Württemberg",
+  "Bayern",
+  "Berlin",
+  "Brandenburg",
+  "Bremen",
+  "Hamburg",
+  "Hessen",
+  "Mecklenburg-Vorpommern",
+  "Niedersachsen",
+  "Nordrhein-Westfalen",
+  "Rheinland-Pfalz",
+  "Sachsen",
 ];
 
-const trustedOwners = [
-  {
-    id: 1,
-    name: 'Abdur Rahman',
-    role: 'Premium Owner',
-    rating: 4.9,
-    reviews: 124,
-    image: 'https://randomuser.me/api/portraits/men/32.jpg',
-  },
-  {
-    id: 2,
-    name: 'Farhana Islam',
-    role: 'Verified Owner',
-    rating: 4.8,
-    reviews: 98,
-    image: 'https://randomuser.me/api/portraits/women/44.jpg',
-  },
-  {
-    id: 3,
-    name: 'Kamrul Hasan',
-    role: 'Premium Owner',
-    rating: 5.0,
-    reviews: 156,
-    image: 'https://randomuser.me/api/portraits/men/86.jpg',
-  },
+const buildingCities = [
+  "Berlin Mitte",
+  "München Schwabing",
+  "Hamburg Altona",
+  "Köln Ehrenfeld",
+  "Frankfurt am Main",
+  "Stuttgart West",
+  "Düsseldorf Pempelfort",
+  "Leipzig Zentrum",
+  "Dresden Neustadt",
+  "Hannover List",
+  "Nürnberg Nord",
+  "Freiburg im Breisgau",
 ];
 
-const whyChooseUs = [
-  {
-    id: 1,
-    icon: Shield,
-    title: '100% Verified Listings',
-    description: 'Every property goes through a strict multi-step verification. We check ownership documents, inspect properties, and verify owners — so you never face a fake listing.',
-    color: 'bg-emerald-100 text-emerald-600',
-  },
-  {
-    id: 2,
-    icon: Clock,
-    title: 'Quick & Easy Process',
-    description: 'From search to move-in, the entire process takes minutes, not weeks. Browse, book, pay, and settle — all from your phone or laptop.',
-    color: 'bg-blue-100 text-blue-600',
-  },
-  {
-    id: 3,
-    icon: BadgeCheck,
-    title: 'Secure Payments',
-    description: 'Pay securely with Stripe. Every transaction is encrypted and your financial data is never stored on our servers.',
-    color: 'bg-violet-100 text-violet-600',
-  },
-  {
-    id: 4,
-    icon: Headphones,
-    title: '24/7 Customer Support',
-    description: 'Our dedicated team is available round the clock via chat, email, and phone. Whether it\'s late-night or early morning, we\'re here.',
-    color: 'bg-amber-100 text-amber-600',
-  },
-];
-
-const staticReviews = [
-  {
-    _id: 'static-1',
-    userName: 'Rafiq Ahmed',
-    rating: 5,
-    reviewText: 'RentDesh made finding my apartment in Dhaka incredibly easy. The verification process gave me so much confidence. Moved in within a week!',
-    propertyTitle: 'Modern Apartment, Gulshan',
-  },
-  {
-    _id: 'static-2',
-    userName: 'Sadia Jahan',
-    rating: 5,
-    reviewText: 'As a first-time renter, I was nervous. But RentDesh\'s team guided me through every step. The payment was seamless and the owner was verified. Highly recommended!',
-    propertyTitle: 'Studio Flat, Dhanmondi',
-  },
-  {
-    _id: 'static-3',
-    userName: 'Kamal Hossain',
-    rating: 4,
-    reviewText: 'Great platform for property owners too. I listed my apartment and got tenants within days. The analytics dashboard is really helpful for tracking earnings.',
-    propertyTitle: 'Family Apartment, Uttara',
-  },
-  {
-    _id: 'static-4',
-    userName: 'Nusrat Faria',
-    rating: 5,
-    reviewText: 'The search filters are amazing — I found exactly what I needed by filtering location and price. Plus the dark mode is a nice touch. Love this platform!',
-    propertyTitle: '3-BHK House, Sylhet',
-  },
+const portalLinks = [
+  { label: "Submit Rented House", href: "/#sell-property" },
+  { label: "Submit Apartment Block", href: "/#sell-property" },
+  { label: "How Huurbaken Works", href: "/services" },
+  { label: "48h Direct Valuation", href: "/services" },
+  { label: "Acquired Portfolio", href: "/properties" },
+  { label: "Owner Portal Login", href: "/auth/signin" },
+  { label: "Owner Dashboard", href: "/dashboard/owner" },
+  { label: "Market Insights & Guides", href: "/blog" },
 ];
 
 export default function ExtraSections() {
-  const [dynamicReviews, setDynamicReviews] = useState([]);
+  const { t } = useLanguage();
+  const p = t.portal;
 
-  useEffect(() => {
-    const fetchReviews = async () => {
-      try {
-        const res = await fetch(`http://127.0.0.1:5000/reviews`);
-        if (res.ok) {
-          const data = await res.json();
-          setDynamicReviews(data);
-        }
-      } catch (error) {
-        console.error("Failed to fetch reviews:", error);
-      }
-    };
-    fetchReviews();
-  }, []);
+  const catIcons = [Home, Building2, Building];
+  const benefitIcons = [UserCheck, Sparkles, ShieldCheck];
+  const guideIcons = [SearchCheck, FileCheck2, FileText];
 
   return (
-    <div className="w-full flex flex-col gap-24 py-16">
-      
-      {/* 1. Rental Statistics Section */}
-      <motion.section 
-        variants={fadeIn}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, margin: "-100px" }}
-        className="relative w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 mt-12"
-      >
-        <div className="bg-[#0B1A18] rounded-[32px] overflow-hidden shadow-2xl relative">
-          {/* Subtle glowing orb backgrounds */}
-          <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#009282] opacity-20 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/3 pointer-events-none"></div>
-          <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-[#009282] opacity-15 rounded-full blur-[100px] translate-y-1/2 -translate-x-1/3 pointer-events-none"></div>
-          
-          <div className="relative z-10 py-20 px-8 sm:px-16">
-            <div className="text-center mb-16">
-              <span className="inline-block px-4 py-1.5 mb-5 bg-white/10 text-[#A7F3EB] text-[11px] font-bold uppercase tracking-widest rounded-full backdrop-blur-md border border-white/10">Why Choose RentDesh</span>
-              <h2 className="text-4xl md:text-5xl font-black text-white mb-5 tracking-tight">Trust by the Numbers</h2>
-              <p className="text-gray-300 max-w-2xl mx-auto text-lg leading-relaxed">Connecting thousands of verified tenants with trusted property owners across Bangladesh. Your reliable partner in modern living.</p>
-            </div>
-            
-            <motion.div variants={staggerContainer} className="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 text-center">
-              {stats.map((stat) => {
-                const Icon = stat.icon;
-                return (
-                  <motion.div variants={fadeIn} key={stat.id} className="flex flex-col items-center group bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.05] p-8 rounded-[24px] transition-all duration-300">
-                    <div className="w-14 h-14 bg-[#009282]/20 rounded-2xl flex items-center justify-center mb-6 backdrop-blur-md group-hover:scale-110 group-hover:bg-[#009282]/40 transition-all duration-500">
-                      <Icon className="w-7 h-7 text-[#A7F3EB]" />
+    <div className="w-full py-10">
+      <div className="w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+        {/* ── 1. Three Category Cards (Matching Screenshot 1 Top Block) ── */}
+        <section>
+          <div className="text-center max-w-2xl mx-auto mb-10">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1A18] dark:text-white tracking-tight">
+              {p.catTitle}
+            </h2>
+            <p className="text-sm sm:text-[15px] text-[#6B7280] dark:text-gray-300 mt-2">
+              {p.catSubtitle}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {p.cats.map((cat, idx) => {
+              const Icon = catIcons[idx % catIcons.length];
+              return (
+                <Link
+                  key={cat.title}
+                  href={cat.href}
+                  className="bg-white dark:bg-[#101C1A] rounded-2xl p-6 sm:p-7 border border-gray-200/80 dark:border-white/10 shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:shadow-[0_10px_30px_rgba(0,146,130,0.1)] hover:border-[#009282]/40 transition-all text-center flex flex-col items-center group"
+                >
+                  <div className="inline-flex items-center gap-2 text-[#009282] font-bold text-[15px] mb-2.5">
+                    <Icon className="w-5 h-5" />
+                    <span>{cat.title}</span>
+                  </div>
+                  <p className="text-xs sm:text-[13px] text-[#6B7280] dark:text-gray-300 leading-relaxed mb-4 flex-1">
+                    {cat.desc}
+                  </p>
+                  <span className="text-xs font-extrabold text-[#1C1C1E] dark:text-[#A7F3EB] group-hover:text-[#009282] transition-colors">
+                    {cat.cta}
+                  </span>
+                </Link>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* ── 2. Two Action Cards ("Get started now...") ── */}
+        <section>
+          <div className="text-center max-w-2xl mx-auto mb-10">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1A18] dark:text-white tracking-tight">
+              {p.startTitle}
+            </h2>
+            <p className="text-sm text-[#6B7280] dark:text-gray-300 mt-2">{p.startSubtitle}</p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {p.startCards.map((card, idx) => {
+              const Icon = idx === 0 ? Building2 : UserCheck;
+              return (
+                <div
+                  key={card.title}
+                  className="bg-white dark:bg-[#101C1A] rounded-2xl p-6 sm:p-8 border border-gray-200/80 dark:border-white/10 shadow-[0_4px_20px_rgba(0,0,0,0.03)] flex flex-col justify-between gap-6"
+                >
+                  <div className="flex items-start gap-4">
+                    <div className="w-12 h-12 rounded-2xl bg-[#009282]/10 text-[#009282] flex items-center justify-center shrink-0">
+                      <Icon className="w-6 h-6" />
                     </div>
-                    <div className="text-3xl md:text-4xl font-black text-white mb-2 tracking-tight">{stat.value}</div>
-                    <div className="text-gray-400 font-semibold tracking-wider uppercase text-xs">{stat.name}</div>
-                  </motion.div>
-                );
-              })}
-            </motion.div>
-          </div>
-        </div>
-      </motion.section>
+                    <div className="space-y-3">
+                      <h3 className="text-lg font-extrabold text-[#1C1C1E] dark:text-white">
+                        {card.title}
+                      </h3>
+                      <p className="text-xs sm:text-[13.5px] text-[#6B7280] dark:text-gray-300 leading-relaxed">
+                        {card.desc}
+                      </p>
+                      <ul className="space-y-2 pt-1">
+                        {card.bullets.map((b) => (
+                          <li
+                            key={b}
+                            className="flex items-center gap-2 text-xs sm:text-[13px] font-medium text-[#374151] dark:text-gray-200"
+                          >
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#009282] shrink-0" />
+                            <span>{b}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
 
-      {/* 2. Top Locations Section */}
-      <motion.section 
-        variants={fadeIn}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, margin: "-100px" }}
-        className="w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 mt-10"
-      >
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
-          <div>
-            <span className="inline-block text-[#009282] font-bold uppercase tracking-widest text-xs mb-3">Popular Destinations</span>
-            <h2 className="text-3xl md:text-4xl font-black text-[#1C1C1E] mb-3 tracking-tight">Explore Top Locations</h2>
-            <p className="text-[#6B7280] text-[15px] max-w-2xl leading-relaxed">Find your perfect home in Bangladesh's most vibrant cities. Handpicked neighborhoods curated just for you.</p>
-          </div>
-          <button className="flex items-center gap-2 text-[#009282] font-bold hover:text-[#007A6C] transition-colors group whitespace-nowrap bg-emerald-50 px-6 py-3 rounded-xl hover:bg-emerald-100">
-            View All Locations
-            <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-          </button>
-        </div>
-
-        <motion.div variants={staggerContainer} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {locations.map((location) => (
-            <motion.div variants={fadeIn}
-              key={location.id} 
-              className="group relative h-[420px] rounded-[24px] overflow-hidden cursor-pointer shadow-sm hover:shadow-2xl transition-all duration-500"
-            >
-              <img 
-                src={location.image} 
-                alt={location.name} 
-                className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-[1500ms] ease-out"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0A1A18]/90 via-[#0A1A18]/20 to-transparent"></div>
-              
-              <div className="absolute top-6 left-6">
-                <div className="bg-white/20 backdrop-blur-md border border-white/30 text-white px-3 py-1.5 rounded-full text-xs font-bold shadow-sm">
-                  {location.properties}
-                </div>
-              </div>
-
-              <div className="absolute bottom-0 left-0 w-full p-8 flex flex-col justify-end">
-                <h3 className="text-2xl font-bold text-white mb-2 group-hover:-translate-y-1 transition-transform duration-500">{location.name}</h3>
-                
-                <div className="opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500 delay-100 flex items-center gap-2 text-[#A7F3EB] font-bold text-sm">
-                  Explore City <ArrowRight className="w-4 h-4" />
-                </div>
-              </div>
-            </motion.div>
-          ))}
-        </motion.div>
-      </motion.section>
-
-      {/* 3. Trusted Owners Section */}
-      <motion.section 
-        variants={fadeIn}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, margin: "-100px" }}
-        className="w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 mt-10"
-      >
-        <div className="text-center mb-16">
-          <span className="inline-block text-[#009282] font-bold uppercase tracking-widest text-xs mb-3">Community First</span>
-          <h2 className="text-3xl md:text-4xl font-black text-[#1C1C1E] mb-4 tracking-tight">Meet Our Trusted Owners</h2>
-          <p className="text-[#6B7280] text-[15px] max-w-2xl mx-auto leading-relaxed">Rent with absolute confidence. Our top-rated property owners provide exceptional service and seamless living experiences.</p>
-        </div>
-
-        <motion.div variants={staggerContainer} className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {trustedOwners.map((owner) => (
-            <motion.div variants={fadeIn}
-              key={owner.id} 
-              className="bg-white rounded-[32px] p-8 border border-gray-100 hover:border-[#009282]/20 hover:shadow-[0_8px_30px_rgb(0,0,0,0.04)] transition-all duration-300 text-center group"
-            >
-              <div className="relative mb-6">
-                <div className="w-28 h-28 mx-auto rounded-full p-1.5 bg-gradient-to-b from-[#009282]/20 to-transparent group-hover:from-[#009282]/40 transition-colors duration-500">
-                  <img 
-                    src={owner.image} 
-                    alt={owner.name} 
-                    className="w-full h-full rounded-full object-cover border-2 border-white shadow-sm"
-                  />
-                </div>
-                <div className="absolute bottom-1 right-[calc(50%-2.5rem)] w-8 h-8 bg-white rounded-full p-1 shadow-md">
-                  <div className="w-full h-full bg-[#009282] rounded-full flex items-center justify-center">
-                    <ShieldCheck className="w-3.5 h-3.5 text-white" />
+                  <div className="pl-0 sm:pl-16">
+                    <Link
+                      href={card.href}
+                      className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#009282] hover:bg-[#007A6C] text-white text-xs sm:text-sm font-bold shadow-sm transition-all"
+                    >
+                      {card.cta}
+                      <ArrowRight className="w-4 h-4" />
+                    </Link>
                   </div>
                 </div>
-              </div>
-              
-              <h3 className="text-xl font-black text-[#1C1C1E] mb-2">{owner.name}</h3>
-              <div className="flex justify-center items-center gap-1.5 mb-6">
-                <Award className="w-4 h-4 text-[#009282]" />
-                <span className="text-xs font-bold text-[#009282] uppercase tracking-widest">{owner.role}</span>
-              </div>
-              
-              <div className="flex items-center justify-center gap-4 bg-gray-50/80 py-3.5 px-6 rounded-2xl mx-auto border border-gray-100 w-max">
-                <div className="flex items-center gap-1.5">
-                  <Star className="w-4 h-4 text-yellow-400 fill-current" />
-                  <span className="font-bold text-[#1C1C1E]">{owner.rating}</span>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* ── 3. Three Benefit Cards ("More certainty...") ── */}
+        <section>
+          <div className="text-center max-w-2xl mx-auto mb-10">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1A18] dark:text-white tracking-tight">
+              {p.benefitTitle}
+            </h2>
+            <p className="text-sm text-[#6B7280] dark:text-gray-300 mt-2">{p.benefitSubtitle}</p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {p.benefits.map((item, idx) => {
+              const Icon = benefitIcons[idx % benefitIcons.length];
+              return (
+                <div
+                  key={item.title}
+                  className="bg-white dark:bg-[#101C1A] rounded-2xl p-6 sm:p-7 border border-gray-200/80 dark:border-white/10 shadow-[0_4px_20px_rgba(0,0,0,0.03)] text-center flex flex-col items-center"
+                >
+                  <div className="inline-flex items-center gap-2 text-[#009282] font-bold text-[15px] mb-2.5">
+                    <Icon className="w-5 h-5" />
+                    <span>{item.title}</span>
+                  </div>
+                  <p className="text-xs sm:text-[13px] text-[#6B7280] dark:text-gray-300 leading-relaxed">
+                    {item.desc}
+                  </p>
                 </div>
-                <div className="w-1 h-1 rounded-full bg-gray-300"></div>
-                <div className="text-sm text-[#6B7280]">
-                  <span className="font-bold text-[#1C1C1E]">{owner.reviews}</span> Reviews
-                </div>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* ── 4. About Bullets Card + Huurbaken Trust Seals (2-Column Split) ── */}
+        <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <div className="lg:col-span-7 bg-white dark:bg-[#101C1A] rounded-2xl p-6 sm:p-9 border border-gray-200/80 dark:border-white/10 shadow-[0_4px_20px_rgba(0,0,0,0.03)] flex flex-col justify-center">
+            <h3 className="text-xl sm:text-2xl font-extrabold text-[#1C1C1E] dark:text-white leading-snug mb-5">
+              {p.aboutTitle}
+            </h3>
+            <ul className="space-y-3">
+              {p.aboutBullets.map((bullet) => (
+                <li
+                  key={bullet}
+                  className="flex items-start gap-2.5 text-xs sm:text-[13.5px] text-[#4B5563] dark:text-gray-300 leading-relaxed"
+                >
+                  <CheckCircle2 className="w-4 h-4 text-[#009282] shrink-0 mt-0.5" />
+                  <span>{bullet}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="lg:col-span-5 bg-white dark:bg-[#101C1A] rounded-2xl p-6 sm:p-8 border border-gray-200/80 dark:border-white/10 shadow-[0_4px_20px_rgba(0,0,0,0.03)] flex flex-col sm:flex-row lg:flex-col xl:flex-row items-center justify-center gap-5">
+            {/* Seal 1 */}
+            <div className="w-44 rounded-2xl border-2 border-[#009282]/30 bg-white dark:bg-[#0B1A18] p-4 text-center shadow-sm">
+              <div className="w-11 h-11 rounded-full bg-[#009282] text-white flex items-center justify-center mx-auto mb-2.5 shadow">
+                <Award className="w-6 h-6" />
               </div>
-            </motion.div>
-          ))}
-        </motion.div>
-      </motion.section>
-
-      {/* 4. Why Choose Us Section */}
-      <motion.section 
-        variants={fadeIn}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, margin: "-100px" }}
-        className="w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 mt-10"
-      >
-        <div className="text-center mb-16">
-          <span className="inline-block text-[#009282] font-bold uppercase tracking-widest text-xs mb-3">Why RentDesh</span>
-          <h2 className="text-3xl md:text-4xl font-black text-[#1C1C1E] mb-4 tracking-tight">Why Choose Us?</h2>
-          <p className="text-[#6B7280] text-[15px] max-w-2xl mx-auto leading-relaxed">We&apos;ve built every feature around one goal — making renting in Bangladesh safe, fast, and hassle-free.</p>
-        </div>
-
-        <motion.div variants={staggerContainer} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {whyChooseUs.map((item) => {
-            const Icon = item.icon;
-            return (
-              <motion.div variants={fadeIn}
-                key={item.id}
-                className="bg-white rounded-[24px] p-8 border border-gray-100 hover:border-[#009282]/20 hover:shadow-[0_8px_30px_rgb(0,0,0,0.04)] transition-all duration-300 group text-center"
-              >
-                <div className={`w-14 h-14 rounded-2xl ${item.color} flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300`}>
-                  <Icon className="w-7 h-7" />
-                </div>
-                <h3 className="text-lg font-black text-[#1C1C1E] mb-3">{item.title}</h3>
-                <p className="text-[#6B7280] text-[13.5px] leading-relaxed">{item.description}</p>
-              </motion.div>
-            );
-          })}
-        </motion.div>
-      </motion.section>
-
-      {/* 5. Customer Reviews Section (Static Fallback + Dynamic) */}
-      <motion.section 
-        variants={fadeIn}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, margin: "-100px" }}
-        className="w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 mt-10 mb-10"
-      >
-        <div className="text-center mb-16">
-          <span className="inline-block text-[#009282] font-bold uppercase tracking-widest text-xs mb-3">Testimonials</span>
-          <h2 className="text-3xl md:text-4xl font-black text-[#1C1C1E] mb-4 tracking-tight">What Our Tenants Say</h2>
-          <p className="text-[#6B7280] text-[15px] max-w-2xl mx-auto leading-relaxed">Real experiences from verified tenants. Discover why thousands choose RentDesh for their home search.</p>
-        </div>
-
-        <motion.div variants={staggerContainer} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {(dynamicReviews.length > 0 ? dynamicReviews.slice(0, 4) : staticReviews).map((review) => (
-            <motion.div variants={fadeIn}
-              key={review._id} 
-              className="bg-white rounded-[24px] p-7 border border-gray-100 shadow-[0_2px_15px_rgb(0,0,0,0.02)] hover:shadow-[0_15px_40px_rgb(0,0,0,0.06)] transition-all duration-300 relative flex flex-col h-full group"
-            >
-              {/* Minimalist Quote Mark */}
-              <div className="absolute top-6 right-6 text-gray-100 group-hover:text-emerald-50 transition-colors duration-300">
-                <svg className="w-12 h-12" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
-                </svg>
-              </div>
-
-              <div className="flex items-center gap-1 mb-5 relative z-10">
-                {[...Array(5)].map((_, i) => (
-                  <Star 
-                    key={i} 
-                    className={`w-4 h-4 ${i < review.rating ? 'text-yellow-400 fill-current' : 'text-gray-200'}`} 
-                  />
-                ))}
-              </div>
-
-              <p className="text-[#4B5563] text-[14px] leading-relaxed flex-grow mb-6 relative z-10">
-                &ldquo;{review.reviewText}&rdquo;
+              <p className="text-[11px] font-black uppercase tracking-wider text-[#009282]">
+                {p.trustTopTitle}
               </p>
+              <p className="text-[10px] font-bold text-[#0B1A18] dark:text-white mt-1">
+                {p.trustTopSub}
+              </p>
+              <div className="mt-2.5 pt-2 border-t border-gray-200/70 dark:border-white/10 text-[10px] font-bold text-[#009282]">
+                1. Platz • Direct Buyer
+              </div>
+            </div>
 
-              <div className="flex items-center gap-3 mt-auto pt-5 border-t border-gray-100">
-                <div className="w-10 h-10 rounded-full bg-[#009282]/10 flex items-center justify-center text-[#009282] font-black text-sm flex-shrink-0">
-                  {review.userName ? review.userName.charAt(0).toUpperCase() : 'U'}
+            {/* Seal 2 */}
+            <div className="w-44 rounded-2xl border-2 border-[#0B1A18]/15 dark:border-white/15 bg-gradient-to-b from-gray-50 to-white dark:from-white/5 dark:to-[#101C1A] p-4 text-center shadow-sm">
+              <div className="w-11 h-11 rounded-full bg-[#0B1A18] dark:bg-[#009282] text-white flex items-center justify-center mx-auto mb-2.5 shadow">
+                <BadgeCheck className="w-6 h-6" />
+              </div>
+              <p className="text-[11px] font-black uppercase tracking-wider text-[#1C1C1E] dark:text-white">
+                {p.trustSealTitle}
+              </p>
+              <p className="text-[10px] font-medium text-[#6B7280] dark:text-gray-400 mt-1">
+                {p.trustSealSub}
+              </p>
+              <div className="mt-2.5 pt-2 border-t border-gray-200/70 dark:border-white/10 text-[10px] font-bold text-[#009282]">
+                Huurbaken GmbH
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ── 5. Guides & Services (3 Chevron Link Columns) ── */}
+        <section>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
+            <div>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1A18] dark:text-white tracking-tight">
+                {p.guidesTitle}
+              </h2>
+              <p className="text-xs sm:text-sm text-[#6B7280] dark:text-gray-300 mt-1.5">
+                {p.guidesSubtitle}
+              </p>
+            </div>
+            <Link
+              href="/blog"
+              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#009282] hover:text-[#007A6C] transition-colors shrink-0"
+            >
+              {p.allGuides}
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {p.guideCols.map((col, idx) => {
+              const Icon = guideIcons[idx % guideIcons.length];
+              return (
+                <div key={col.heading} className="space-y-2">
+                  <div className="flex items-center gap-2 text-sm font-extrabold text-[#1C1C1E] dark:text-white pb-2">
+                    <Icon className="w-4 h-4 text-[#009282]" />
+                    <span>{col.heading}</span>
+                  </div>
+                  <div className="bg-white dark:bg-[#101C1A] rounded-2xl border border-gray-200/80 dark:border-white/10 divide-y divide-gray-100 dark:divide-white/10 overflow-hidden shadow-xs">
+                    {col.items.map((item) => (
+                      <Link
+                        key={item.label}
+                        href={item.href}
+                        className="flex items-center justify-between gap-2 px-4 py-3 text-xs sm:text-[13px] font-medium text-[#374151] dark:text-gray-200 hover:bg-[#F0FBF9] dark:hover:bg-white/5 hover:text-[#009282] transition-colors group"
+                      >
+                        <span className="truncate">{item.label}</span>
+                        <ChevronRight className="w-4 h-4 text-gray-400 group-hover:text-[#009282] group-hover:translate-x-0.5 transition-all shrink-0" />
+                      </Link>
+                    ))}
+                  </div>
                 </div>
-                <div>
-                  <h4 className="font-bold text-[#1C1C1E] text-[13px]">{review.userName || 'Anonymous'}</h4>
-                  <p className="text-[11px] font-bold text-gray-400 uppercase tracking-wider mt-0.5">{review.propertyTitle}</p>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* ── 6. Wide Promo Card (Phone Portal Preview Left + Actions Right) ── */}
+        <section className="bg-white dark:bg-[#101C1A] rounded-3xl p-6 sm:p-10 border border-gray-200/80 dark:border-white/10 shadow-[0_4px_24px_rgba(0,0,0,0.04)] grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+          <div className="md:col-span-4 flex justify-center">
+            {/* Sleek Phone Mockup showcasing Huurbaken Mobile Experience */}
+            <div className="w-52 rounded-[28px] border-[5px] border-[#1C1C1E] dark:border-gray-700 bg-[#F8FAFB] dark:bg-[#0B1615] p-3 shadow-xl">
+              <div className="w-16 h-1.5 bg-gray-300 dark:bg-gray-600 rounded-full mx-auto mb-3" />
+              <div className="bg-[#0B1A18] rounded-xl p-3 text-white mb-2.5">
+                <div className="flex items-center gap-1.5 mb-1">
+                  <img src="/huurbaken-icon.svg" alt="Huurbaken" className="w-4 h-4 rounded" />
+                  <span className="text-[11px] font-extrabold">Huurbaken DE</span>
+                </div>
+                <p className="text-[10px] text-[#009282] font-bold">48h Direct Valuation</p>
+              </div>
+              <div className="space-y-2">
+                <div className="bg-white dark:bg-white/5 rounded-xl p-2.5 border border-gray-100 dark:border-white/10">
+                  <p className="text-[10px] font-bold text-[#1C1C1E] dark:text-white">Berlin Altbau Block</p>
+                  <p className="text-[10px] font-extrabold text-[#009282]">€3,200 / mo • 8 Units</p>
+                </div>
+                <div className="bg-white dark:bg-white/5 rounded-xl p-2.5 border border-gray-100 dark:border-white/10">
+                  <p className="text-[10px] font-bold text-[#1C1C1E] dark:text-white">Munich Rented House</p>
+                  <p className="text-[10px] font-extrabold text-[#009282]">€2,650 / mo • Approved</p>
                 </div>
               </div>
-            </motion.div>
-          ))}
-        </motion.div>
-      </motion.section>
+            </div>
+          </div>
 
+          <div className="md:col-span-8 space-y-4 text-center md:text-left">
+            <h3 className="text-xl sm:text-2xl font-extrabold text-[#1C1C1E] dark:text-white">
+              {p.promoTitle}
+            </h3>
+            <p className="text-xs sm:text-[14px] text-[#6B7280] dark:text-gray-300 leading-relaxed max-w-2xl">
+              {p.promoDesc}
+            </p>
+            <div className="flex flex-wrap items-center justify-center md:justify-start gap-3 pt-2">
+              <Link
+                href="/#sell-property"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#0B1A18] hover:bg-black text-white text-xs sm:text-sm font-bold shadow-sm transition-all"
+              >
+                <Send className="w-4 h-4 text-[#009282]" />
+                {p.promoBtnPrimary}
+              </Link>
+              <Link
+                href="/dashboard"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#009282] hover:bg-[#007A6C] text-white text-xs sm:text-sm font-bold shadow-sm transition-all"
+              >
+                <LayoutDashboard className="w-4 h-4" />
+                {p.promoBtnSecondary}
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* ── 7. Four-Column German Markets Directory (Above Footer) ── */}
+        <section className="pt-8 border-t border-gray-200 dark:border-white/10 grid grid-cols-2 md:grid-cols-4 gap-8 text-xs">
+          <div>
+            <h4 className="font-extrabold text-[#1C1C1E] dark:text-white mb-3">{p.dirCol1}</h4>
+            <ul className="space-y-1.5 text-[#6B7280] dark:text-gray-400">
+              {houseCities.map((city) => (
+                <li key={city}>
+                  <Link
+                    href={`/properties?location=${encodeURIComponent(city)}`}
+                    className="hover:text-[#009282] transition-colors"
+                  >
+                    Rented Homes {city}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="font-extrabold text-[#1C1C1E] dark:text-white mb-3">{p.dirCol2}</h4>
+            <ul className="space-y-1.5 text-[#6B7280] dark:text-gray-400">
+              {germanStates.map((state) => (
+                <li key={state}>
+                  <Link
+                    href={`/properties?location=${encodeURIComponent(state)}`}
+                    className="hover:text-[#009282] transition-colors"
+                  >
+                    {state}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="font-extrabold text-[#1C1C1E] dark:text-white mb-3">{p.dirCol3}</h4>
+            <ul className="space-y-1.5 text-[#6B7280] dark:text-gray-400">
+              {buildingCities.map((area) => (
+                <li key={area}>
+                  <Link
+                    href={`/properties?location=${encodeURIComponent(area.split(" ")[0])}`}
+                    className="hover:text-[#009282] transition-colors"
+                  >
+                    Buildings in {area}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="font-extrabold text-[#1C1C1E] dark:text-white mb-3">{p.dirCol4}</h4>
+            <ul className="space-y-1.5 text-[#6B7280] dark:text-gray-400">
+              {portalLinks.map((item) => (
+                <li key={item.label}>
+                  <Link href={item.href} className="hover:text-[#009282] transition-colors">
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      </div>
     </div>
   );
 }

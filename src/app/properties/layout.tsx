@@ -1,24 +1,21 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { auth } from "@/lib/auth";
+
+export const dynamic = "force-dynamic";
 
 export default async function PropertiesLayout({ children }: { children: React.ReactNode }) {
-  try {
-    const headersList = await headers();
-    const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000'}/api/auth/get-session`, {
-      headers: headersList,
-      cache: "no-store",
-    });
-    
-    if (!res.ok) {
-      redirect("/auth/signin");
-    }
+  let session = null;
 
-    const session = await res.json();
-    if (!session || !session.user) {
-      redirect("/auth/signin");
-    }
+  try {
+    session = await auth.api.getSession({
+      headers: await headers(),
+    });
   } catch (error) {
-    // If fetch fails (e.g. server starting up or not authenticated)
+    console.error("Failed to verify session in PropertiesLayout:", error);
+  }
+
+  if (!session?.user) {
     redirect("/auth/signin");
   }
 

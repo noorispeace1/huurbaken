@@ -1,0 +1,17 @@
+node_modules
+.next
+.git
+.env
+.env.*
+backend/node_modules
+backend/dist
+backend/.env
+backend/src
+backend/tests
+backend/prisma/seed.ts
+public/uploads/*
+!public/uploads/.gitkeep
+!public/uploads/favicon.svg
+init
+tsc-output.txt
+tsconfig.tsbuildinfo

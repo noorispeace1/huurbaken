@@ -48,7 +48,7 @@ export default async function PropertyDetailsPage({ params }) {
                         <svg className="w-10 h-10 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
                     </div>
                     <h1 className="text-2xl font-bold text-[#1C1C1E] mb-3">Property Not Found</h1>
-                    <p className="text-[#6B7280] mb-8">The property you are looking for does not exist or has been removed from RentDesh.</p>
+                    <p className="text-[#6B7280] mb-8">The property you are looking for does not exist or has been removed from Huurbaken.</p>
                     <Link href="/dashboard/tenant/my-bookings" className="block w-full bg-[#009282] text-white py-3.5 rounded-xl font-bold hover:bg-[#007A6C] transition-colors">
                         Go Back to Bookings
                     </Link>
@@ -186,7 +186,7 @@ export default async function PropertyDetailsPage({ params }) {
                             <div className="mb-8">
                                 <p className="text-[13px] font-bold text-[#6B7280] uppercase tracking-widest mb-2">Rent Price</p>
                                 <div className="flex items-end gap-2">
-                                    <h2 className="text-4xl sm:text-5xl font-black text-[#1C1C1E] tracking-tight">৳{property.monthlyRent}</h2>
+                                    <h2 className="text-4xl sm:text-5xl font-black text-[#1C1C1E] tracking-tight">€{property.monthlyRent}</h2>
                                     <span className="text-[#6B7280] pb-1.5 font-medium">/ {property.rentType || "mo"}</span>
                                 </div>
                             </div>
@@ -210,6 +210,7 @@ export default async function PropertyDetailsPage({ params }) {
                                 propertyId={property._id} 
                                 propertyTitle={property.title} 
                                 monthlyRent={property.monthlyRent} 
+                                ownerEmail={property.ownerEmail}
                             />
 
                             <p className="text-center text-[13px] text-[#9CA3AF] mt-5 font-medium px-4">

@@ -4,6 +4,10 @@ import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
 import { useSession } from "@/lib/auth-client";
+import { extractZodErrors, propertyFormSchema } from "@/lib/validations";
+import { sendWeb3FormsNotification } from "@/lib/web3forms";
+
+const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || "http://127.0.0.1:5000";
 
 const AddPropertyForm = () => {
   const router = useRouter();
@@ -60,6 +64,13 @@ const AddPropertyForm = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    const parsed = extractZodErrors(propertyFormSchema, formData);
+    if (!parsed.success) {
+      toast.error(parsed.firstError);
+      return;
+    }
+
     setLoading(true);
 
     let imageUrl = "";
@@ -67,20 +78,18 @@ const AddPropertyForm = () => {
     if (image) {
       const imgData = new FormData();
       imgData.append("image", image);
-      
+
       try {
-        // You can put your ImgBB API Key in .env.local as NEXT_PUBLIC_IMGBB_API_KEY
-        const apiKey = process.env.NEXT_PUBLIC_IMGBB_API_KEY  // Add your actual key here
-        const imgbbRes = await fetch(`https://api.imgbb.com/1/upload?key=${apiKey}`, {
+        const uploadRes = await fetch("/api/upload", {
           method: "POST",
           body: imgData,
         });
-        const imgbbData = await imgbbRes.json();
-        
-        if (imgbbData.success) {
-          imageUrl = imgbbData.data.display_url;
+        const uploadData = await uploadRes.json();
+
+        if (uploadRes.ok && uploadData.success && uploadData.url) {
+          imageUrl = uploadData.url;
         } else {
-          toast.error("Image upload to ImgBB failed!");
+          toast.error(uploadData.error || "Image upload failed!");
           setLoading(false);
           return;
         }
@@ -101,38 +110,81 @@ const AddPropertyForm = () => {
     };
 
     try {
-      // Get or Generate JWT Token
-      let token = localStorage.getItem('access_token');
-      if (!token && session?.user?.email) {
-        const tokenRes = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/jwt`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email: session.user.email })
+      const fetchJwtToken = async () => {
+        if (!session?.user?.email) return null;
+        const tokenRes = await fetch(`${BASE_URL}/jwt`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email: session.user.email }),
         });
-        if (tokenRes.ok) {
-          const tokenData = await tokenRes.json();
-          token = tokenData.token;
-          localStorage.setItem('access_token', token);
+        if (!tokenRes.ok) return null;
+        const tokenData = await tokenRes.json();
+        if (tokenData?.token) {
+          localStorage.setItem("access_token", tokenData.token);
+          return tokenData.token;
         }
+        return null;
+      };
+
+      // Get or Generate JWT Token
+      let token = localStorage.getItem("access_token");
+      if (!token) {
+        token = await fetchJwtToken();
       }
 
       if (!token) {
-         toast.error("Authentication failed. No token generated.");
-         setLoading(false);
-         return;
+        toast.error("Authentication failed. No token generated.");
+        setLoading(false);
+        return;
       }
 
-      const response = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/property`, {
+      let response = await fetch(`${BASE_URL}/property`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          "Authorization": `Bearer ${token}`
+          Authorization: `Bearer ${token}`,
         },
         body: JSON.stringify(propertyData),
       });
 
+      if (response.status === 401) {
+        token = await fetchJwtToken();
+        if (token) {
+          response = await fetch(`${BASE_URL}/property`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${token}`,
+            },
+            body: JSON.stringify(propertyData),
+          });
+        }
+      }
+
       if (response.ok) {
-        toast.success("Property Added Successfully!");
+        const submitterEmail = session?.user?.email || "";
+        await sendWeb3FormsNotification({
+          role: "Owner",
+          eventType: "OWNER_PROPERTY_ADDED",
+          senderName: session?.user?.name || "Property Owner",
+          senderEmail: submitterEmail || "owner@huurbaken.de",
+          recipientEmail: submitterEmail,
+          subject: `[Huurbaken] Property Submitted — ${formData.title}`,
+          heading: "Property Submitted Successfully!",
+          badge: "Huurbaken Submission Confirmation",
+          message: [
+            `Hello ${session?.user?.name || "Owner"},`,
+            `Your property "${formData.title}" in ${formData.location} (€${formData.monthlyRent}/${formData.rentType || "monthly"}) has been added successfully.`,
+            `Submitted By: ${submitterEmail}`,
+            `Status: Pending Admin Approval — you will receive another confirmation email as soon as an admin approves your property.`,
+          ].join("\n"),
+        });
+
+        toast.success(
+          submitterEmail
+            ? `Property added! Confirmation email sent to ${submitterEmail}.`
+            : "Property added successfully!"
+        );
         setFormData({
           title: "",
           location: "",
@@ -162,7 +214,7 @@ const AddPropertyForm = () => {
   };
 
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-[#F3F4F6] p-6 sm:p-8 w-full max-w-[1000px]">
+    <div className="bg-white dark:bg-[#101C1A] rounded-2xl shadow-sm border border-[#F3F4F6] dark:border-white/10 p-6 sm:p-8 w-full max-w-[1600px] mx-auto">
       <form className="flex flex-col gap-6" onSubmit={handleSubmit}>
         
         {/* ── Row 1 ── */}
@@ -174,7 +226,7 @@ const AddPropertyForm = () => {
               name="title"
               value={formData.title}
               onChange={handleChange}
-              placeholder="Luxury Apartment in Dhaka" 
+              placeholder="Berlin Mitte Rented Apartment Building" 
               className="px-4 py-2.5 rounded-lg border border-[#E5E7EB] text-[14px] text-[#1C1C1E] focus:outline-none focus:border-[#009282] focus:ring-1 focus:ring-[#009282] transition-colors bg-white w-full placeholder:text-[#9CA3AF]" 
               required
             />
@@ -186,7 +238,7 @@ const AddPropertyForm = () => {
               name="location"
               value={formData.location}
               onChange={handleChange}
-              placeholder="Khulna, Bangladesh" 
+              placeholder="Berlin, Germany" 
               className="px-4 py-2.5 rounded-lg border border-[#E5E7EB] text-[14px] text-[#1C1C1E] focus:outline-none focus:border-[#009282] focus:ring-1 focus:ring-[#009282] transition-colors bg-white w-full placeholder:text-[#9CA3AF]" 
               required
             />
@@ -240,13 +292,13 @@ const AddPropertyForm = () => {
         {/* ── Row 3 ── */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
           <div className="flex flex-col gap-1.5">
-            <label className="text-[13px] font-semibold text-[#374151]">Monthly Rent</label>
+            <label className="text-[13px] font-semibold text-[#374151]">Monthly Rent (€)</label>
             <input 
               type="number" 
               name="monthlyRent"
               value={formData.monthlyRent}
               onChange={handleChange}
-              placeholder="15000" 
+              placeholder="3500" 
               className="px-4 py-2.5 rounded-lg border border-[#E5E7EB] text-[14px] text-[#1C1C1E] focus:outline-none focus:border-[#009282] focus:ring-1 focus:ring-[#009282] transition-colors bg-white w-full placeholder:text-[#9CA3AF]" 
               required
             />
@@ -318,7 +370,7 @@ const AddPropertyForm = () => {
         <div className="flex flex-col gap-1.5">
           <label className="text-[13px] font-semibold text-[#374151]">Description</label>
           <textarea 
-            rows="4" 
+            rows={4} 
             name="description"
             value={formData.description}
             onChange={handleChange}

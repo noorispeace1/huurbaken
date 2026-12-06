@@ -2,20 +2,20 @@
 
 import React, { use } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, Calendar, Clock, Share2, Bookmark, Home, Map } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Calendar, Clock, Share2, Bookmark, Home, Map } from 'lucide-react';
 import { exportedBlogPosts } from '../page';
 
 export default function BlogPost({ params }) {
   // Extract id from params
-  const unwrappedParams = use(params);
+  const unwrappedParams = use(params) as { id: string };
   const postId = parseInt(unwrappedParams.id);
   
   const post = exportedBlogPosts.find(p => p.id === postId);
 
   if (!post) {
     return (
-      <div className="min-h-[70vh] flex flex-col items-center justify-center bg-[#F9FAFB]">
-        <h1 className="text-4xl font-black text-[#1C1C1E] mb-4">Article Not Found</h1>
+      <div className="min-h-[70vh] max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center justify-center">
+        <h1 className="text-4xl font-black text-[#0B1A18] dark:text-white mb-4">Article Not Found</h1>
         <p className="text-gray-500 mb-8">The blog post you're looking for doesn't exist.</p>
         <Link href="/blog" className="bg-[#009282] text-white px-6 py-3 rounded-full font-bold hover:bg-[#007A6C] transition-all shadow-md">
           Return to Blog
@@ -27,18 +27,18 @@ export default function BlogPost({ params }) {
   const CategoryIcon = post.icon || (post.category === 'Home' ? Home : Map);
 
   return (
-    <div className="bg-[#F9FAFB] min-h-screen pb-24">
-      {/* Blog Post Header Image */}
-      <div className="relative w-full h-[50vh] sm:h-[60vh] bg-gray-900">
+    <div className="w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-20">
+      {/* Blog Post Header Image (Contained inside 1200px frame) */}
+      <div className="relative w-full h-[46vh] sm:h-[54vh] bg-[#0B1A18] rounded-[32px] overflow-hidden shadow-xl">
         <img 
           src={post.image} 
           alt={post.title} 
-          className="absolute inset-0 w-full h-full object-cover opacity-60 animate-in fade-in duration-1000"
+          className="absolute inset-0 w-full h-full object-cover opacity-55"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#1C1C1E] via-[#1C1C1E]/40 to-transparent"></div>
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0B1A18] via-[#0B1A18]/45 to-transparent"></div>
         
         {/* Header Content */}
-        <div className="absolute bottom-0 left-0 w-full p-6 sm:p-12 lg:p-16 max-w-[1000px] mx-auto right-0">
+        <div className="absolute bottom-0 left-0 right-0 w-full p-6 sm:p-10 lg:p-12">
           <Link href="/blog" className="inline-flex items-center gap-2 text-white/80 hover:text-white font-semibold mb-6 transition-colors text-sm backdrop-blur-md bg-black/20 px-5 py-2.5 rounded-full border border-white/10 hover:bg-black/40">
             <ArrowLeft className="w-4 h-4" /> Back to all articles
           </Link>
@@ -69,7 +69,7 @@ export default function BlogPost({ params }) {
       </div>
 
       {/* Blog Post Body */}
-      <div className="max-w-[1000px] mx-auto px-4 sm:px-6 lg:px-8 mt-12 flex flex-col lg:flex-row gap-8 lg:gap-12 relative z-10">
+      <div className="mt-10 flex flex-col lg:flex-row gap-8 lg:gap-12 relative z-10">
         
         {/* Sidebar Actions (Desktop) */}
         <div className="hidden lg:flex flex-col gap-4 sticky top-32 h-fit">
@@ -89,7 +89,7 @@ export default function BlogPost({ params }) {
 
           <h2 className="text-2xl sm:text-3xl font-bold text-[#1C1C1E] mt-10 mb-6">Introduction to {post.category} Experiences</h2>
           <p className="text-[#4B5563] leading-loose mb-6">
-            Whether you are looking for the perfect long-term rental or planning an extended stay in a beautiful location, finding the right property requires research, patience, and a bit of insider knowledge. Our RentDesh guides are crafted to ensure that your next move is as seamless and stress-free as possible.
+            Whether you are evaluating a direct sale of a rented house or planning a smooth transition for an apartment building in Germany, clarity and speed matter. Our Huurbaken guides explain every step clearly.
           </p>
           <p className="text-[#4B5563] leading-loose mb-10">
             This article explores the specific nuances of {post.title.toLowerCase()}, highlighting the critical factors you need to consider before making a commitment. From local neighborhood vibes to standard lease terms, we cover everything you need to feel confident in your choice.
@@ -128,7 +128,7 @@ export default function BlogPost({ params }) {
 
           <h2 className="text-2xl sm:text-3xl font-bold text-[#1C1C1E] mt-10 mb-6">Final Thoughts</h2>
           <p className="text-[#4B5563] leading-loose mb-10">
-            Making the right choice comes down to knowing what you value most in a home or a tour stay. With RentDesh, you have access to thousands of verified properties and owner reviews, making your decision much safer. Always read through the tenant reviews before finalizing!
+            Making the right choice comes down to knowing what you value most as a property owner. With Huurbaken, you work directly with a committed German buyer with zero brokerage commission and transparent notary handling.
           </p>
 
           {/* Call to action */}
@@ -137,7 +137,7 @@ export default function BlogPost({ params }) {
             <div className="absolute bottom-0 left-0 w-[300px] h-[300px] bg-white opacity-10 rounded-full blur-[60px] translate-y-1/2 -translate-x-1/3"></div>
             
             <h3 className="relative z-10 text-2xl sm:text-3xl font-black text-white mb-4 tracking-tight">Ready to find your perfect place?</h3>
-            <p className="relative z-10 text-[#E0F5F3] mb-8 sm:text-lg max-w-xl mx-auto">Browse thousands of trusted properties across the country and book securely through RentDesh.</p>
+            <p className="relative z-10 text-[#E0F5F3] mb-8 sm:text-lg max-w-xl mx-auto">Submit your rented property details to Huurbaken or browse our acquired German portfolio.</p>
             <Link href="/properties" className="relative z-10 inline-flex items-center gap-2 bg-white text-[#009282] font-black px-8 py-4 rounded-full hover:bg-[#E0F5F3] hover:scale-105 transition-all shadow-xl">
               Explore Properties <ArrowRight className="w-5 h-5" />
             </Link>

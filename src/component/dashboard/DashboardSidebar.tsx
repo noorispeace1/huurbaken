@@ -72,38 +72,50 @@ const adminNav = [
 const roleConfig = {
   Tenant: {
     nav: tenantNav,
-    color: "from-[#009282] to-[#00b8a4]",
+    color: "from-[#0B1A18] to-[#009282]",
     badge: "Tenant",
-    badgeBg: "bg-emerald-100 text-emerald-700",
-    activeBg: "bg-[#F0FBF9]",
+    badgeBg: "bg-[#009282]/15 text-[#009282]",
+    activeBg: "bg-[#009282]/10",
     activeText: "text-[#009282]",
     activeDot: "bg-[#009282]",
-    hoverBg: "hover:bg-[#F9FAFB]",
+    hoverBg: "hover:bg-[#F1F5F4]",
   },
   Owner: {
     nav: ownerNav,
-    color: "from-[#3730A3] to-[#6366F1]",
+    color: "from-[#0B1A18] to-[#009282]",
     badge: "Owner",
-    badgeBg: "bg-indigo-100 text-indigo-700",
-    activeBg: "bg-indigo-50",
-    activeText: "text-indigo-600",
-    activeDot: "bg-indigo-500",
-    hoverBg: "hover:bg-[#F9FAFB]",
+    badgeBg: "bg-[#009282]/15 text-[#009282]",
+    activeBg: "bg-[#009282]/10",
+    activeText: "text-[#009282]",
+    activeDot: "bg-[#009282]",
+    hoverBg: "hover:bg-[#F1F5F4]",
   },
   Admin: {
     nav: adminNav,
-    color: "from-[#B91C1C] to-[#EF4444]",
+    color: "from-[#0B1A18] to-[#009282]",
     badge: "Admin",
-    badgeBg: "bg-red-100 text-red-600",
-    activeBg: "bg-red-50",
-    activeText: "text-red-600",
-    activeDot: "bg-red-500",
-    hoverBg: "hover:bg-[#FFF5F5]",
+    badgeBg: "bg-[#009282]/15 text-[#009282]",
+    activeBg: "bg-[#009282]/10",
+    activeText: "text-[#009282]",
+    activeDot: "bg-[#009282]",
+    hoverBg: "hover:bg-[#F1F5F4]",
   },
 };
 
 // ─── Main Sidebar ────────────────────────────────────────────────────────────
-const DashboardSidebar = ({ isMobileOpen, onMobileClose }) => {
+const DashboardSidebar = ({
+  isMobileOpen,
+  isDesktopOpen = true,
+  onMobileClose,
+  onToggleDesktop,
+  dragOffset = 0,
+}: {
+  isMobileOpen: boolean;
+  isDesktopOpen?: boolean;
+  onMobileClose: () => void;
+  onToggleDesktop?: () => void;
+  dragOffset?: number;
+}) => {
   const { data: session } = useSession();
   const pathname = usePathname();
 
@@ -118,17 +130,17 @@ const DashboardSidebar = ({ isMobileOpen, onMobileClose }) => {
       : pathname.startsWith(href);
 
   const TenantTheme = {
-    bg: "bg-[#0B1120]",
+    bg: "bg-[#0B1A18]",
     text: "text-white",
     border: "border-white/10",
     brandBorder: "border-white/10",
-    activeBg: "bg-[#2563EB]", // Bright blue active background
+    activeBg: "bg-[#009282]",
     activeText: "text-white",
     activeDot: "bg-white",
-    hoverBg: "hover:bg-white/5",
+    hoverBg: "hover:bg-white/10",
     inactiveText: "text-[#9CA3AF]",
-    badgeBg: "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20",
-    userBg: "bg-[#0B1120]",
+    badgeBg: "bg-[#009282]/20 text-white border border-[#009282]/40",
+    userBg: "bg-[#0B1A18]",
     userBorder: "border-white/10",
   };
 
@@ -161,13 +173,42 @@ const DashboardSidebar = ({ isMobileOpen, onMobileClose }) => {
   };
 
   const sidebarContent = (
-    <div className={`flex flex-col h-full ${theme.bg} ${theme.text}`}>
-    
+    <div className={`flex flex-col flex-1 h-full w-64 ${theme.bg} ${theme.text}`}>
+      {/* ── Compact Sidebar Header (removes empty top space + adds Hide/Close control) ── */}
+      <div className={`flex items-center justify-between px-4 py-3.5 border-b ${theme.border} shrink-0`}>
+        <div className="flex items-center gap-2 min-w-0">
+          <span className={`inline-flex items-center px-2.5 py-1 rounded-lg text-[11px] font-extrabold uppercase tracking-wider ${theme.badgeBg}`}>
+            {cfg.badge} Panel
+          </span>
+        </div>
+        {onToggleDesktop && (
+          <button
+            type="button"
+            onClick={onToggleDesktop}
+            title="Hide sidebar"
+            aria-label="Hide sidebar"
+            className={`hidden lg:flex items-center justify-center w-8 h-8 rounded-lg ${theme.hoverBg} ${theme.inactiveText} transition-colors cursor-pointer`}
+          >
+            <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2" />
+              <path d="M9 3v18" />
+              <path d="m16 15-3-3 3-3" />
+            </svg>
+          </button>
+        )}
+        <button
+          type="button"
+          onClick={onMobileClose}
+          title="Close menu"
+          aria-label="Close menu"
+          className={`lg:hidden flex items-center justify-center w-8 h-8 rounded-lg ${theme.hoverBg} ${theme.inactiveText} transition-colors cursor-pointer`}
+        >
+          <CloseIcon className="w-4 h-4" />
+        </button>
+      </div>
 
-      {/* ── User Card ── */}
-    
       {/* ── Navigation ── */}
-      <nav className="flex-1 overflow-y-auto px-3 py-4 flex flex-col gap-5 scrollbar-thin">
+      <nav className="flex-1 overflow-y-auto px-3 py-3 flex flex-col gap-4 scrollbar-thin">
         {nav.map((section, idx) => (
           <div key={idx}>
             {section.group && (
@@ -206,7 +247,7 @@ const DashboardSidebar = ({ isMobileOpen, onMobileClose }) => {
       </nav>
 
       {/* ── Bottom ── */}
-      <div className={`px-3 py-4 border-t ${theme.border} flex flex-col gap-1`}>
+      <div className={`mt-auto px-3 py-4 border-t ${theme.border} flex flex-col gap-1`}>
         <Link
           href="/"
           onClick={onMobileClose}
@@ -226,33 +267,46 @@ const DashboardSidebar = ({ isMobileOpen, onMobileClose }) => {
     </div>
   );
 
+  const mobileTranslate = isMobileOpen
+    ? dragOffset < 0
+      ? `translateX(${dragOffset}px)`
+      : "translateX(0%)"
+    : dragOffset > 0
+    ? `translateX(calc(-100% + ${dragOffset}px))`
+    : "translateX(-100%)";
+
   return (
     <>
-      {/* Desktop sidebar */}
-      <aside className={`hidden lg:flex flex-col w-64 shrink-0 h-screen sticky top-0 ${theme.bg} border-r ${theme.border} overflow-hidden`}>
+      {/* Desktop collapsible full-height slider sidebar */}
+      <aside
+        className={`hidden lg:flex flex-col shrink-0 lg:sticky lg:top-[69px] lg:h-[calc(100dvh-69px)] overflow-hidden transition-all duration-300 ease-in-out ${
+          theme.bg
+        } ${
+          isDesktopOpen
+            ? `w-64 opacity-100 border-r ${theme.border}`
+            : "w-0 opacity-0 border-r-0 pointer-events-none"
+        }`}
+      >
         {sidebarContent}
       </aside>
 
-      {/* Mobile overlay */}
-      {isMobileOpen && (
-        <>
-          <div
-            className="lg:hidden fixed inset-0 bg-black/40 backdrop-blur-sm z-40"
-            onClick={onMobileClose}
-          />
-          <aside className="lg:hidden fixed left-0 top-0 h-full w-72 bg-white z-50 shadow-2xl overflow-hidden animate-in slide-in-from-left duration-300">
-            <div className="absolute top-4 right-4">
-              <button
-                onClick={onMobileClose}
-                className="w-8 h-8 flex items-center justify-center rounded-lg bg-[#F3F4F6] text-[#6B7280] hover:bg-[#E5E7EB] transition-colors"
-              >
-                <CloseIcon className="w-4 h-4" />
-              </button>
-            </div>
-            {sidebarContent}
-          </aside>
-        </>
-      )}
+      {/* Mobile slide-over backdrop */}
+      <div
+        className={`lg:hidden fixed inset-0 bg-black/45 backdrop-blur-sm z-40 transition-opacity duration-300 ${
+          isMobileOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+        }`}
+        onClick={onMobileClose}
+      />
+
+      {/* Mobile slide-out drawer (always mounted for smooth swipe-in slider animation) */}
+      <aside
+        style={{ transform: mobileTranslate }}
+        className={`lg:hidden fixed left-0 top-0 bottom-0 w-72 ${theme.bg} z-50 shadow-2xl overflow-hidden transition-transform duration-300 ease-out will-change-transform`}
+      >
+        <div className="h-full w-full [&>div]:w-full">
+          {sidebarContent}
+        </div>
+      </aside>
     </>
   );
 };

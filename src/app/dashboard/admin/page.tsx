@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { useSession } from "@/lib/auth-client";
+import DashboardSpinner from "@/component/dashboard/DashboardSpinner";
 import Link from "next/link";
 import { 
   AreaChart, 
@@ -35,9 +36,12 @@ const StatCard = ({ title, value, change, icon: Icon, colorClass }) => (
   </div>
 );
 
+const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || "http://127.0.0.1:5000";
+
 export default function AdminDashboard() {
   const { data: session } = useSession();
   const [stats, setStats] = useState(null);
+  const [leads, setLeads] = useState([]);
   const [loading, setLoading] = useState(true);
   const [mounted, setMounted] = useState(false);
 
@@ -49,10 +53,17 @@ export default function AdminDashboard() {
   const fetchStats = async () => {
     try {
       setLoading(true);
-      const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/admin/stats`);
-      if (res.ok) {
-        const data = await res.json();
+      const [statsRes, leadsRes] = await Promise.all([
+        fetch(`${BASE_URL}/admin/stats`),
+        fetch(`${BASE_URL}/leads`),
+      ]);
+      if (statsRes.ok) {
+        const data = await statsRes.json();
         setStats(data);
+      }
+      if (leadsRes.ok) {
+        const leadsData = await leadsRes.json();
+        if (Array.isArray(leadsData)) setLeads(leadsData);
       }
     } catch (error) {
       console.error("Error fetching admin stats:", error);
@@ -61,12 +72,28 @@ export default function AdminDashboard() {
     }
   };
 
+  const handleLeadStatusChange = async (leadId: string, status: string) => {
+    try {
+      const res = await fetch(`${BASE_URL}/leads/${leadId}/status`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ status }),
+      });
+      if (res.ok) {
+        setLeads((prev) => prev.map((l) => (l._id === leadId ? { ...l, status } : l)));
+      }
+    } catch {
+      // ignore error
+    }
+  };
+
   if (loading || !mounted) {
     return (
-      <div className="min-h-[60vh] flex flex-col items-center justify-center">
-        <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#009282] to-[#00b8a4] animate-pulse shadow-lg mb-4" />
-        <p className="text-[#9CA3AF] text-sm font-medium">Loading admin dashboard statistics...</p>
-      </div>
+      <DashboardSpinner
+        variant="section"
+        label="Loading admin dashboard..."
+        sublabel="Fetching portfolio stats & owner sale leads"
+      />
     );
   }
 
@@ -79,9 +106,9 @@ export default function AdminDashboard() {
   ];
 
   return (
-    <div className="flex flex-col gap-8 max-w-6xl w-full mx-auto">
+    <div className="flex flex-col gap-8 max-w-[1600px] w-full mx-auto pb-8">
       {/* Welcome Header */}
-      <div className="bg-[#1C1C1E] rounded-3xl p-6 sm:p-8 flex items-center justify-between shadow-sm relative overflow-hidden">
+      <div className="bg-gradient-to-r from-[#0B1A18] via-[#0F2623] to-[#009282] rounded-3xl p-6 sm:p-8 flex items-center justify-between shadow-lg relative overflow-hidden">
         <div className="absolute right-0 top-0 w-1/3 h-full bg-gradient-to-l from-white/5 to-transparent pointer-events-none" />
         <div>
           <h2 className="text-2xl sm:text-3xl font-extrabold text-white mb-2 tracking-tight">
@@ -105,7 +132,7 @@ export default function AdminDashboard() {
           value={stats?.totalUsers || 0} 
           change="+12.3%" 
           icon={Users} 
-          colorClass="bg-[#3b82f6]" 
+          colorClass="bg-[#0B1A18]" 
         />
         <StatCard 
           title="Properties Listed" 
@@ -119,14 +146,14 @@ export default function AdminDashboard() {
           value={stats?.totalBookings || 0} 
           change="+15.2%" 
           icon={Calendar} 
-          colorClass="bg-[#6366f1]" 
+          colorClass="bg-[#009282]" 
         />
         <StatCard 
           title="Total Transactions" 
-          value={`৳${stats?.totalTransactions || 0}`} 
+          value={`€${stats?.totalTransactions || 0}`} 
           change="+10.8%" 
           icon={DollarSign} 
-          colorClass="bg-[#f59e0b]" 
+          colorClass="bg-[#0B1A18]" 
         />
       </div>
 
@@ -136,7 +163,7 @@ export default function AdminDashboard() {
         <div className="bg-white p-6 rounded-3xl border border-[#E5E7EB] shadow-sm flex flex-col gap-4">
           <div>
             <h3 className="text-base font-extrabold text-[#1C1C1E]">Platform Growth & Activity</h3>
-            <p className="text-xs text-[#9CA3AF]">Estimated transaction value index per month (BDT)</p>
+            <p className="text-xs text-[#9CA3AF]">Estimated transaction value index per month (EUR)</p>
           </div>
           <div className="h-[300px] w-full">
             <ResponsiveContainer width="100%" height="100%">
@@ -195,6 +222,74 @@ export default function AdminDashboard() {
               </ResponsiveContainer>
             )}
           </div>
+        </div>
+      </div>
+
+      {/* Owner Sale Inquiries / Seller Leads */}
+      <div className="bg-white rounded-3xl border border-[#E5E7EB] shadow-sm p-6">
+        <div className="flex items-center justify-between mb-6">
+          <div>
+            <h3 className="text-base font-extrabold text-[#1C1C1E]">Owner Property Sale Leads</h3>
+            <p className="text-xs text-[#9CA3AF]">Landlords who submitted their rented properties for Huurbaken acquisition</p>
+          </div>
+          <span className="text-xs font-bold bg-[#009282]/10 text-[#009282] px-3 py-1.5 rounded-full">
+            {leads.length} Inquiries
+          </span>
+        </div>
+
+        <div className="overflow-x-auto">
+          <table className="w-full text-left text-sm text-[#4B5563]">
+            <thead>
+              <tr className="border-b border-[#F3F4F6] text-[#9CA3AF] text-[11px] font-bold uppercase tracking-wider">
+                <th className="pb-3 pl-4">Owner</th>
+                <th className="pb-3">Property & Location</th>
+                <th className="pb-3">Units / Rent</th>
+                <th className="pb-3">Asking Price</th>
+                <th className="pb-3 text-right pr-4">Status</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[#F3F4F6] text-[13.5px] text-[#1C1C1E]">
+              {leads.length === 0 ? (
+                <tr>
+                  <td colSpan={5} className="py-8 text-center text-[#9CA3AF] italic">
+                    No owner inquiries yet.
+                  </td>
+                </tr>
+              ) : (
+                leads.map((lead) => (
+                  <tr key={lead._id} className="hover:bg-[#F9FAFB]/60 transition-colors">
+                    <td className="py-4 pl-4">
+                      <p className="font-bold text-[#1C1C1E]">{lead.ownerName}</p>
+                      <p className="text-xs text-[#6B7280]">{lead.email} · {lead.phone}</p>
+                    </td>
+                    <td className="py-4">
+                      <p className="font-semibold text-[#1C1C1E] capitalize">{String(lead.propertyType || "").replace("_", " ")}</p>
+                      <p className="text-xs text-[#6B7280]">{lead.location}</p>
+                    </td>
+                    <td className="py-4 font-semibold">
+                      {lead.unitsCount} unit(s) · €{lead.monthlyRental || 0}/mo
+                    </td>
+                    <td className="py-4 font-bold text-[#009282]">
+                      {lead.askingPrice ? `€${Number(lead.askingPrice).toLocaleString()}` : "Valuation requested"}
+                    </td>
+                    <td className="py-4 text-right pr-4">
+                      <select
+                        value={lead.status}
+                        onChange={(e) => handleLeadStatusChange(lead._id, e.target.value)}
+                        className="bg-white border border-[#E5E7EB] rounded-xl px-2.5 py-1.5 text-xs font-bold text-[#1C1C1E] outline-none focus:border-[#009282] cursor-pointer"
+                      >
+                        <option value="NEW">NEW</option>
+                        <option value="CONTACTED">CONTACTED</option>
+                        <option value="OFFER_SENT">OFFER_SENT</option>
+                        <option value="ACQUIRED">ACQUIRED</option>
+                        <option value="ARCHIVED">ARCHIVED</option>
+                      </select>
+                    </td>
+                  </tr>
+                ))
+              )}
+            </tbody>
+          </table>
         </div>
       </div>
 

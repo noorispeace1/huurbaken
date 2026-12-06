@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import { Table, TableHeader, TableColumn, TableBody, TableRow, TableCell, Chip } from "@heroui/react";
+import { Chip } from "@heroui/react";
 
 export const dynamic = 'force-dynamic';
 
@@ -29,7 +29,7 @@ async function getProperty(id) {
 export default async function BookingInfoPage({ params }) {
     const { id } = await params;
     const booking = await getBooking(id);
-    
+
     if (!booking) {
         return (
             <div className="min-h-[80vh] bg-[#F9FAFB] flex flex-col items-center justify-center p-4">
@@ -54,7 +54,7 @@ export default async function BookingInfoPage({ params }) {
         { key: "1", label: "Property Title", value: booking.propertyTitle || "N/A" },
         { key: "2", label: "Transaction ID", value: booking.transactionId || "N/A", isMono: true },
         { key: "3", label: "Booking Date", value: booking.bookingDate || "N/A" },
-        { key: "4", label: "Amount Paid / Rent", value: `৳${booking.monthlyRent || 0}`, isHighlight: true },
+        { key: "4", label: "Amount Paid / Rent", value: `€${booking.monthlyRent || 0}`, isHighlight: true },
         { key: "5", label: "Applicant Name", value: booking.userName || "N/A" },
         { key: "6", label: "Email Address", value: booking.email || "N/A" },
         { key: "7", label: "Phone Number", value: booking.phone || "N/A" },
@@ -77,7 +77,7 @@ export default async function BookingInfoPage({ params }) {
             </div>
 
             <div className="max-w-5xl mx-auto mt-8 px-4 sm:px-6 lg:px-8 space-y-8">
-                
+
                 {/* Status Cards */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="bg-white rounded-3xl shadow-sm border border-[#E5E7EB] p-6 flex items-center justify-between">
@@ -121,38 +121,33 @@ export default async function BookingInfoPage({ params }) {
                             ID: {booking._id}
                         </Chip>
                     </div>
-                    <Table 
-                        aria-label="Booking Details Table"
-                        shadow="none"
-                        classNames={{
-                            wrapper: "p-0 rounded-none bg-transparent",
-                            th: "bg-white text-[#9CA3AF] text-[10px] font-bold uppercase tracking-widest py-4 border-b border-[#F3F4F6]",
-                            td: "py-4 px-6 border-b border-[#F9FAFB] group-data-[last=true]:border-b-0",
-                            tr: "hover:bg-[#F9FAFB]/50 transition-colors"
-                        }}
-                    >
-                        <TableHeader>
-                            <TableColumn key="field">INFORMATION FIELD</TableColumn>
-                            <TableColumn key="value">PROVIDED VALUE</TableColumn>
-                        </TableHeader>
-                        <TableBody>
-                            {detailsData.map((item) => (
-                                <TableRow key={item.key}>
-                                    <TableCell className="text-[#6B7280] font-semibold text-sm w-1/3">
-                                        {item.label}
-                                    </TableCell>
-                                    <TableCell>
-                                        <span className={`
-                                            ${item.isHighlight ? 'text-[#009282] text-xl font-black' : 'text-[#1C1C1E] font-medium text-sm'}
-                                            ${item.isMono ? 'font-mono bg-gray-100 px-2 py-1 rounded-md border border-gray-200 text-xs' : ''}
-                                        `}>
-                                            {item.value}
-                                        </span>
-                                    </TableCell>
-                                </TableRow>
-                            ))}
-                        </TableBody>
-                    </Table>
+                    <div className="overflow-x-auto">
+                        <table aria-label="Booking Details Table" className="w-full text-left border-collapse">
+                            <thead>
+                                <tr className="bg-white text-[#9CA3AF] text-[10px] font-bold uppercase tracking-widest border-b border-[#F3F4F6]">
+                                    <th className="py-4 px-6">INFORMATION FIELD</th>
+                                    <th className="py-4 px-6">PROVIDED VALUE</th>
+                                </tr>
+                            </thead>
+                            <tbody className="divide-y divide-[#F9FAFB]">
+                                {detailsData.map((item) => (
+                                    <tr key={item.key} className="hover:bg-[#F9FAFB]/50 transition-colors">
+                                        <td className="py-4 px-6 text-[#6B7280] font-semibold text-sm w-1/3">
+                                            {item.label}
+                                        </td>
+                                        <td className="py-4 px-6">
+                                            <span className={`
+                                                ${item.isHighlight ? 'text-[#009282] text-xl font-black' : 'text-[#1C1C1E] font-medium text-sm'}
+                                                ${item.isMono ? 'font-mono bg-gray-100 px-2 py-1 rounded-md border border-gray-200 text-xs' : ''}
+                                            `}>
+                                                {item.value}
+                                            </span>
+                                        </td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
 
                 {/* Associated Property (Optional) */}

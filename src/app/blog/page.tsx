@@ -7,61 +7,61 @@ import { Calendar, Clock, ArrowRight, Home, Map } from 'lucide-react';
 const blogPosts = [
   {
     id: 1,
-    title: "Top 10 Tips for Finding the Perfect Rental Home in Dhaka",
-    excerpt: "Navigate the bustling real estate market of Dhaka with our comprehensive guide to finding a secure and comfortable home.",
-    image: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?q=80&w=800&auto=format&fit=crop",
+    title: "Selling a Rented Apartment Building in Berlin: What Owners Should Know",
+    excerpt: "Understand how Germany's § 566 BGB protects existing tenants when you sell a rented building directly to Huurbaken.",
+    image: "https://images.unsplash.com/photo-1560969184-10fe8719e047?q=80&w=800&auto=format&fit=crop",
     category: "Home",
-    date: "June 15, 2026",
+    date: "November 15, 2026",
     readTime: "5 min read",
     icon: Home
   },
   {
     id: 2,
-    title: "A Guide to Exploring Sylhet's Tea Gardens",
-    excerpt: "Planning a long-term stay in Sylhet? Discover the most serene neighborhoods and the best tea gardens to visit on weekends.",
-    image: "https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?q=80&w=800&auto=format&fit=crop",
-    category: "Tour",
-    date: "June 12, 2026",
+    title: "Munich & Bavaria Multi-Family Valuation Guide for Landlords",
+    excerpt: "Learn how rental yield, building condition, and energy class shape direct off-market offers in Munich.",
+    image: "https://images.unsplash.com/photo-1595867818082-083862f3d630?q=80&w=800&auto=format&fit=crop",
+    category: "Market",
+    date: "November 12, 2026",
     readTime: "7 min read",
     icon: Map
   },
   {
     id: 3,
-    title: "How to Decorate Your Rental Apartment on a Budget",
-    excerpt: "Transform your rented space into a personal sanctuary without breaking the bank or violating your lease agreement.",
-    image: "https://images.unsplash.com/photo-1502672260266-1c1c24240f38?q=80&w=800&auto=format&fit=crop",
+    title: "Why Direct Sale Beats Broker Listings for Tenanted Houses",
+    excerpt: "Avoid disruptive tenant viewings and 3–7% brokerage fees by submitting your details directly to an acquisition buyer.",
+    image: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?q=80&w=800&auto=format&fit=crop",
     category: "Home",
-    date: "June 08, 2026",
+    date: "November 08, 2026",
     readTime: "4 min read",
     icon: Home
   },
   {
     id: 4,
-    title: "Cox's Bazar: Best Neighborhoods for Long-term Stays",
-    excerpt: "Looking for a beachside rental? Here are the most convenient and beautiful areas to rent a property in Cox's Bazar.",
-    image: "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?q=80&w=800&auto=format&fit=crop",
-    category: "Tour",
-    date: "June 05, 2026",
+    title: "Hamburg & Northern Germany Residential Investment Insights",
+    excerpt: "Explore strong long-term rental demand across Eppendorf, Altona, and central Hamburg neighborhoods.",
+    image: "https://images.unsplash.com/photo-1559563362-c667ba5f5480?q=80&w=800&auto=format&fit=crop",
+    category: "Market",
+    date: "November 05, 2026",
     readTime: "6 min read",
     icon: Map
   },
   {
     id: 5,
-    title: "Understanding Rental Agreements in Bangladesh",
-    excerpt: "A must-read guide for every tenant. Learn about your rights, security deposits, and what to look for before signing a lease.",
+    title: "German Notary Closing Checklist for Property Owners",
+    excerpt: "From Grundbuchauszug to rental schedules, prepare the key documents for a smooth 4-week notary transfer.",
     image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=800&auto=format&fit=crop",
     category: "Home",
-    date: "June 01, 2026",
+    date: "November 01, 2026",
     readTime: "8 min read",
     icon: Home
   },
   {
     id: 6,
-    title: "Chittagong City Guide: Where to Live and What to See",
-    excerpt: "From the bustling port area to the peaceful hills of Khagrachari nearby, find out where you should rent your next home.",
-    image: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=800&auto=format&fit=crop",
-    category: "Tour",
-    date: "May 28, 2026",
+    title: "Frankfurt & Rhine-Main: Mixed-Use Building Acquisition Trends",
+    excerpt: "How landlords with combined residential and ground-floor retail buildings achieve fast liquidity.",
+    image: "https://images.unsplash.com/photo-1467269204594-9661b134dd2b?q=80&w=800&auto=format&fit=crop",
+    category: "Market",
+    date: "October 28, 2026",
     readTime: "5 min read",
     icon: Map
   }
@@ -71,25 +71,22 @@ export const exportedBlogPosts = blogPosts;
 
 export default function BlogPage() {
   return (
-    <div className="min-h-screen pb-24">
-      {/* Hero Section */}
-      <section className="relative bg-[#009282] py-24 sm:py-32 overflow-hidden shadow-inner">
-        {/* Decorative Background Elements */}
-        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-white opacity-5 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/3 animate-pulse"></div>
-        <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-white opacity-5 rounded-full blur-[100px] translate-y-1/2 -translate-x-1/3 animate-pulse"></div>
-        
-        <div className="relative z-10 max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 text-center animate-in slide-in-from-bottom-8 fade-in duration-1000">
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white mb-6 tracking-tight drop-shadow-md">
-            RentDesh <span className="text-[#A7F3EB]">Blog & Guides</span>
+    <div className="min-h-screen w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-20">
+      {/* Hero Section (Contained inside 1200px frame, 3-color palette) */}
+      <section className="relative bg-[#0B1A18] rounded-[32px] py-16 sm:py-24 px-6 sm:px-10 overflow-hidden shadow-xl">
+        <div className="absolute top-0 right-0 w-[420px] h-[420px] bg-[#009282] opacity-15 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/3 pointer-events-none" />
+        <div className="relative z-10 max-w-3xl mx-auto text-center">
+          <h1 className="text-3xl sm:text-5xl font-black text-white mb-5 tracking-tight">
+            Huurbaken <span className="text-[#009282]">Insights & Guides</span>
           </h1>
-          <p className="text-lg sm:text-xl text-[#E0F5F3] max-w-2xl mx-auto font-medium">
-            Discover expert tips for renting, moving guides, and explore the beautiful cities of Bangladesh before your next stay.
+          <p className="text-base sm:text-lg text-gray-300 max-w-2xl mx-auto font-medium">
+            Practical guides for German property owners selling rented houses and residential apartment buildings.
           </p>
         </div>
       </section>
 
       {/* Main Blog Grid Section */}
-      <section className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 -mt-12 sm:-mt-16 relative z-20">
+      <section className="mt-10 relative z-20">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {blogPosts.map((post, index) => {
             const CategoryIcon = post.icon;

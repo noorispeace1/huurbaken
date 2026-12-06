@@ -4,6 +4,7 @@ import React, { useState, useEffect, Suspense } from 'react';
 import { useSession } from '@/lib/auth-client';
 import { toast } from 'react-toastify';
 import { Receipt, Search } from 'lucide-react';
+import DashboardSpinner from '@/component/dashboard/DashboardSpinner';
 
 function AdminTransactionsPage() {
   const { data: session, isPending: sessionLoading } = useSession();
@@ -41,12 +42,7 @@ function AdminTransactionsPage() {
   );
 
   if (sessionLoading || loading) {
-    return (
-      <div className="w-full max-w-[1200px] mx-auto p-8 min-h-[400px] flex flex-col items-center justify-center">
-        <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#009282] to-[#00b8a4] animate-pulse shadow-lg mb-4" />
-        <p className="text-[#9CA3AF] text-sm font-medium">Loading transactions...</p>
-      </div>
-    );
+    return <DashboardSpinner variant="section" label="Loading transactions..." />;
   }
 
   return (
@@ -101,7 +97,7 @@ function AdminTransactionsPage() {
                     {txn.bookingDate ? new Date(txn.bookingDate).toLocaleDateString() : 'N/A'}
                   </td>
                   <td className="py-4 px-6 font-semibold text-[#009282]">
-                    ৳{txn.monthlyRent}
+                    €{txn.monthlyRent}
                   </td>
                   <td className="py-4 px-6 text-right">
                     <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-green-50 text-green-700">
@@ -111,7 +107,7 @@ function AdminTransactionsPage() {
                 </tr>
               )) : (
                 <tr>
-                  <td colSpan="6" className="py-12 text-center text-gray-500 text-sm">
+                  <td colSpan={6} className="py-12 text-center text-gray-500 text-sm">
                     No transactions found.
                   </td>
                 </tr>
@@ -126,7 +122,7 @@ function AdminTransactionsPage() {
 
 export default function TransactionsWrapper() {
   return (
-    <Suspense fallback={<div>Loading...</div>}>
+    <Suspense fallback={<DashboardSpinner variant="section" label="Loading transactions..." />}>
       <AdminTransactionsPage />
     </Suspense>
   );

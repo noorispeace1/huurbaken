@@ -1,175 +1,161 @@
 "use client";
 
-import React from 'react';
-import Link from 'next/link';
-import { Input, Button } from "@heroui/react";
+import React from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Globe, ShieldCheck } from "lucide-react";
+import { useLanguage } from "@/context/LanguageContext";
 
-// --- Custom SVG Icons (No external library needed) ---
 const FacebookIcon = () => (
-  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
   </svg>
 );
 
 const TwitterIcon = () => (
-  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/>
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z" />
   </svg>
 );
 
 const InstagramIcon = () => (
-  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
-    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
-    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
   </svg>
 );
 
 const LinkedinIcon = () => (
-  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
-    <rect x="2" y="9" width="4" height="12"/>
-    <circle cx="4" cy="4" r="2"/>
-  </svg>
-);
-
-const SendIcon = () => (
   <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <line x1="22" y1="2" x2="11" y2="13"/>
-    <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+    <rect x="2" y="9" width="4" height="12" />
+    <circle cx="4" cy="4" r="2" />
   </svg>
 );
 
 const Footer = () => {
+  const { lang, setLang, t } = useLanguage();
+  const pathname = usePathname();
+
+  if (pathname?.startsWith("/dashboard")) {
+    return null;
+  }
+
   return (
-    <footer className="bg-[#0B1A18] text-white pt-24 pb-8 relative overflow-hidden mt-10 w-full">
-      {/* Decorative Blur Orbs */}
-      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#009282] opacity-5 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/3 pointer-events-none"></div>
-      
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
-        
-        {/* Top Section: Logo, Description & Links */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 mb-16">
-          
-          {/* Brand & Newsletter Section */}
-          <div className="lg:col-span-4 flex flex-col pr-0 lg:pr-8">
-            {/* Text Logo: RentDesh */}
-            <Link href="/" className="inline-block mb-6 group">
-              <div className="flex items-center gap-2.5">
-                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#009282] to-[#00b8a4] flex items-center justify-center shadow-lg shadow-[#009282]/20 group-hover:scale-105 transition-transform duration-300">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                    <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" stroke="white" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/>
-                    <polyline points="9 22 9 12 15 12 15 22" stroke="white" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/>
-                  </svg>
-                </div>
-                <span className="font-bold text-3xl tracking-tight leading-none text-white">
-                  Rent<span className="text-[#009282]">Desh</span>
-                </span>
-              </div>
-            </Link>
-            
-            <p className="text-gray-400 text-[15px] leading-relaxed mb-8">
-              Find your perfect home with RentDesh. We connect tenants with the best rental properties across the country, ensuring a seamless, secure, and premium experience.
+    <footer className="w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pb-8 pt-2">
+      <div className="rounded-3xl overflow-hidden shadow-lg border border-black/5 dark:border-white/10">
+      {/* Primary Dark Band (#0B1A18) */}
+      <div className="bg-[#0B1A18] text-white py-10 px-6 sm:px-10">
+        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+          <div className="space-y-4">
+            <div className="flex items-center gap-2.5">
+              <img src="/huurbaken-icon.svg" alt="Huurbaken" className="w-8 h-8 object-contain" />
+              <span className="font-extrabold text-xl tracking-tight text-white">
+                Huur<span className="text-[#009282]">baken</span> GmbH
+              </span>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-gray-300 font-medium">
+              <Link href="/services" className="hover:text-white transition-colors">
+                {t.nav.services}
+              </Link>
+              <span className="text-gray-500">|</span>
+              <Link href="/properties" className="hover:text-white transition-colors">
+                {t.nav.properties}
+              </Link>
+              <span className="text-gray-500">|</span>
+              <Link href="/blog" className="hover:text-white transition-colors">
+                {t.nav.blog}
+              </Link>
+              <span className="text-gray-500">|</span>
+              <Link href="/#sell-property" className="hover:text-white transition-colors">
+                {t.nav.sellCta}
+              </Link>
+              <span className="text-gray-500">|</span>
+              <Link href="/dashboard" className="hover:text-white transition-colors">
+                {t.nav.dashboard}
+              </Link>
+              <span className="text-gray-500">|</span>
+              <Link href="/services" className="hover:text-white transition-colors">
+                Impressum & GDPR (DE)
+              </Link>
+            </div>
+
+            <p className="text-[11px] text-gray-400 max-w-2xl leading-relaxed">
+              {t.footer.description}
             </p>
-
-            {/* Newsletter Subscription using Hero UI Input */}
-            <div className="mb-8 relative">
-              <Input
-                type="email"
-                placeholder="Enter your email"
-                variant="bordered"
-                radius="lg"
-                size="lg"
-                className="bg-white/5 border-white/10 text-white placeholder:text-gray-500 pr-12 transition-all hover:bg-white/10"
-              />
-              <Button 
-                isIconOnly 
-                size="md" 
-                radius="md"
-                className="absolute right-1.5 top-1/2 -translate-y-1/2 bg-[#009282] hover:bg-[#007A6C] text-white transition-colors z-10 shadow-sm"
-                aria-label="Subscribe"
-              >
-                <SendIcon />
-              </Button>
-            </div>
-
-            {/* Social Icons using Hero UI Button + SVG Icons */}
-            <div className="flex items-center gap-4">
-              <Button as={Link} href="#" isIconOnly radius="full" aria-label="Facebook" className="bg-white/5 text-gray-300 border border-white/10 hover:bg-[#009282] hover:text-white transition-all duration-300 hover:-translate-y-1 shadow-sm">
-                <FacebookIcon />
-              </Button>
-              <Button as={Link} href="#" isIconOnly radius="full" aria-label="Twitter" className="bg-white/5 text-gray-300 border border-white/10 hover:bg-[#009282] hover:text-white transition-all duration-300 hover:-translate-y-1 shadow-sm">
-                <TwitterIcon />
-              </Button>
-              <Button as={Link} href="#" isIconOnly radius="full" aria-label="Instagram" className="bg-white/5 text-gray-300 border border-white/10 hover:bg-[#009282] hover:text-white transition-all duration-300 hover:-translate-y-1 shadow-sm">
-                <InstagramIcon />
-              </Button>
-              <Button as={Link} href="#" isIconOnly radius="full" aria-label="LinkedIn" className="bg-white/5 text-gray-300 border border-white/10 hover:bg-[#009282] hover:text-white transition-all duration-300 hover:-translate-y-1 shadow-sm">
-                <LinkedinIcon />
-              </Button>
-            </div>
           </div>
 
-          {/* Links Section */}
-          <div className="lg:col-span-8 grid grid-cols-2 md:grid-cols-4 gap-8">
-            {/* Column 1: Services */}
+          {/* Right Badge (Matching Screenshot 1 Seal Box) */}
+          <div className="flex items-center gap-3 bg-white/5 border border-white/15 rounded-2xl px-4 py-3 shrink-0">
+            <ShieldCheck className="w-7 h-7 text-[#009282]" />
             <div>
-              <h3 className="text-white font-bold text-lg mb-6">Services</h3>
-              <ul className="flex flex-col gap-4">
-                <li><Link href="#" className="text-gray-400 text-[15px] hover:text-[#A7F3EB] transition-colors duration-300 block">Property Management</Link></li>
-                <li><Link href="#" className="text-gray-400 text-[15px] hover:text-[#A7F3EB] transition-colors duration-300 block">Tenant Screening</Link></li>
-                <li><Link href="#" className="text-gray-400 text-[15px] hover:text-[#A7F3EB] transition-colors duration-300 block">Home Valuation</Link></li>
-                <li><Link href="#" className="text-gray-400 text-[15px] hover:text-[#A7F3EB] transition-colors duration-300 block">Rent Collection</Link></li>
-              </ul>
+              <p className="text-xs font-extrabold text-white">100% Direct Acquisition</p>
+              <p className="text-[10px] text-gray-300">Germany • Zero Commission</p>
             </div>
-
-            {/* Column 2: Company */}
-            <div>
-              <h3 className="text-white font-bold text-lg mb-6">Company</h3>
-              <ul className="flex flex-col gap-4">
-                <li><Link href="#" className="text-gray-400 text-[15px] hover:text-[#A7F3EB] transition-colors duration-300 block">About RentDesh</Link></li>
-                <li><Link href="#" className="text-gray-400 text-[15px] hover:text-[#A7F3EB] transition-colors duration-300 block">Meet the Team</Link></li>
-                <li><Link href="#" className="text-gray-400 text-[15px] hover:text-[#A7F3EB] transition-colors duration-300 block">Customer Reviews</Link></li>
-                <li><Link href="#" className="text-gray-400 text-[15px] hover:text-[#A7F3EB] transition-colors duration-300 block">Careers</Link></li>
-              </ul>
-            </div>
-
-            {/* Column 3: Helpful Links */}
-            <div>
-              <h3 className="text-white font-bold text-lg mb-6">Support</h3>
-              <ul className="flex flex-col gap-4">
-                <li><Link href="#" className="text-gray-400 text-[15px] hover:text-[#A7F3EB] transition-colors duration-300 block">Contact Us</Link></li>
-                <li><Link href="#" className="text-gray-400 text-[15px] hover:text-[#A7F3EB] transition-colors duration-300 block">Help Center & FAQs</Link></li>
-                <li><Link href="#" className="text-gray-400 text-[15px] hover:text-[#A7F3EB] transition-colors duration-300 block">Live Chat</Link></li>
-                <li><Link href="#" className="text-gray-400 text-[15px] hover:text-[#A7F3EB] transition-colors duration-300 block">Property Guide</Link></li>
-              </ul>
-            </div>
-
-            {/* Column 4: Legal */}
-            <div>
-              <h3 className="text-white font-bold text-lg mb-6">Legal</h3>
-              <ul className="flex flex-col gap-4">
-                <li><Link href="#" className="text-gray-400 text-[15px] hover:text-[#A7F3EB] transition-colors duration-300 block">Privacy Policy</Link></li>
-                <li><Link href="#" className="text-gray-400 text-[15px] hover:text-[#A7F3EB] transition-colors duration-300 block">Terms of Service</Link></li>
-                <li><Link href="#" className="text-gray-400 text-[15px] hover:text-[#A7F3EB] transition-colors duration-300 block">Refund Policy</Link></li>
-                <li><Link href="#" className="text-gray-400 text-[15px] hover:text-[#A7F3EB] transition-colors duration-300 block">Accessibility</Link></li>
-              </ul>
-            </div>
-
           </div>
         </div>
+      </div>
 
-        {/* Bottom Section: Copyright */}
-        <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-sm text-gray-500">
-            © {new Date().getFullYear()} RentDesh. All rights reserved.
+      {/* Bottom Surface Strip (#FFFFFF) */}
+      <div className="bg-white dark:bg-[#0F1F1D] border-t border-gray-200 dark:border-white/10 py-4 px-6 sm:px-10">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <span className="text-xs font-bold text-[#0B1A18] dark:text-gray-300">
+              Follow Huurbaken:
+            </span>
+            <div className="flex items-center gap-2">
+              {[
+                { label: "Facebook", Icon: FacebookIcon },
+                { label: "Twitter", Icon: TwitterIcon },
+                { label: "Instagram", Icon: InstagramIcon },
+                { label: "LinkedIn", Icon: LinkedinIcon },
+              ].map(({ label, Icon }) => (
+                <Link
+                  key={label}
+                  href="#"
+                  aria-label={label}
+                  className="w-8 h-8 rounded-lg border border-gray-200 dark:border-white/10 flex items-center justify-center text-[#0B1A18] dark:text-gray-300 hover:text-[#009282] hover:border-[#009282] transition-colors"
+                >
+                  <Icon />
+                </Link>
+              ))}
+            </div>
+          </div>
+
+          <p className="text-xs text-gray-500 dark:text-gray-400">
+            © {new Date().getFullYear()} Huurbaken GmbH • {t.footer.rights}
           </p>
-          <div className="flex gap-6 text-sm text-gray-500">
-            <Link href="#" className="hover:text-white transition-colors">Terms</Link>
-            <Link href="#" className="hover:text-white transition-colors">Privacy</Link>
-            <Link href="#" className="hover:text-white transition-colors">Cookies</Link>
+
+          {/* Language Switcher */}
+          <div className="flex items-center gap-2 text-xs font-bold">
+            <Globe className="w-4 h-4 text-[#009282]" />
+            <button
+              type="button"
+              onClick={() => setLang("nl")}
+              className={`px-2.5 py-1 rounded-md transition-colors cursor-pointer ${
+                lang === "nl"
+                  ? "bg-[#009282] text-white"
+                  : "text-[#0B1A18] dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/10"
+              }`}
+            >
+              NL
+            </button>
+            <button
+              type="button"
+              onClick={() => setLang("en")}
+              className={`px-2.5 py-1 rounded-md transition-colors cursor-pointer ${
+                lang === "en"
+                  ? "bg-[#009282] text-white"
+                  : "text-[#0B1A18] dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/10"
+              }`}
+            >
+              EN
+            </button>
           </div>
         </div>
+      </div>
       </div>
     </footer>
   );

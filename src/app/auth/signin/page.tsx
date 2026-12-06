@@ -3,8 +3,9 @@
 import React, { useState } from "react";
 import NextLink from "next/link";
 import { useRouter } from "next/navigation";
-import { authClient } from "@/lib/auth-client";
 import { toast } from "react-toastify";
+import { authClient } from "@/lib/auth-client";
+import { signInSchema, extractZodErrors } from "@/lib/validations";
 
 const SignInPage = () => {
   const router = useRouter();
@@ -29,8 +30,10 @@ const SignInPage = () => {
     setError("");
     setSuccess("");
 
-    if (!formData.email || !formData.password) {
-      setError("Please fill in both email and password.");
+    const parsed = extractZodErrors(signInSchema, formData);
+    if (!parsed.success) {
+      setError(parsed.firstError);
+      toast.error(parsed.firstError);
       setLoading(false);
       return;
     }
@@ -63,28 +66,35 @@ const SignInPage = () => {
     setGoogleLoading(true);
     setError("");
     try {
-      const { data, error } = await authClient.signIn.social({ 
+      const { error } = await authClient.signIn.social({
         provider: "google",
-        callbackURL: "/dashboard"
+        callbackURL: "/dashboard",
+        errorCallbackURL: "/auth/signin",
       });
       if (error) {
-        setError(error.message || "Google Sign-In failed.");
-        toast.error(error.message || "Google Sign-In failed.");
+        const msg =
+          error.status === 404 || error.message?.toLowerCase().includes("provider")
+            ? "Google OAuth is not configured yet. Add GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET to .env.local."
+            : error.message || "Google Sign-In failed.";
+        setError(msg);
+        toast.error(msg);
         setGoogleLoading(false);
       }
-    } catch (err) {
+    } catch {
       setError("Something went wrong with Google Sign-In.");
+      toast.error("Something went wrong with Google Sign-In.");
       setGoogleLoading(false);
     }
   };
 
   return (
-    <div className="min-h-screen flex bg-transparent">
+    <div className="w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div className="min-h-[680px] flex rounded-[32px] overflow-hidden border border-gray-200 dark:border-white/10 shadow-xl bg-white dark:bg-[#0B1A18]">
 
       {/* ── Left Form Panel ── */}
-      <div className="w-full lg:w-1/2 flex flex-col justify-center px-4 sm:px-8 relative py-12 bg-gray-50/30 dark:bg-[#0a0a0a]">
+      <div className="w-full lg:w-1/2 flex flex-col justify-center px-4 sm:px-8 relative py-10 bg-white dark:bg-[#0B1A18]">
 
-        <div className="w-full max-w-[450px] mx-auto bg-white dark:bg-[#121212] p-8 sm:p-10 rounded-[2rem] border border-gray-200/80 dark:border-white/10 shadow-2xl shadow-gray-200/40 dark:shadow-none">
+        <div className="w-full max-w-[440px] mx-auto">
 
           {/* Header */}
           <div className="mb-8">
@@ -93,7 +103,7 @@ const SignInPage = () => {
               <span className="text-[#009282] dark:text-[#4ECCA3]">account</span>
             </h1>
             <p className="text-gray-500 dark:text-gray-400 text-[15px] leading-relaxed">
-              Enter your credentials to access your RentDesh account.
+              Enter your credentials to access your Huurbaken account.
             </p>
           </div>
 
@@ -251,8 +261,8 @@ const SignInPage = () => {
           className="absolute inset-0 bg-cover bg-center"
           style={{ backgroundImage: "url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=2075&auto=format&fit=crop')" }}
         />
-        {/* Gradient overlay */}
-        <div className="absolute inset-0 bg-gradient-to-br from-[#004D40]/90 via-[#00695C]/75 to-[#009282]/60" />
+        {/* Overlay in Primary #0B1A18 */}
+        <div className="absolute inset-0 bg-[#0B1A18]/80" />
         {/* Decorative blobs */}
         <div className="absolute top-[-80px] right-[-80px] w-96 h-96 bg-white/5 rounded-full blur-3xl" />
         <div className="absolute bottom-[-60px] left-[-60px] w-80 h-80 bg-[#009282]/20 rounded-full blur-3xl" />
@@ -266,29 +276,29 @@ const SignInPage = () => {
                 <polyline points="9 22 9 12 15 12 15 22" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
               </svg>
             </div>
-            <span className="text-white font-bold text-2xl tracking-tight">
-              Rent<span className="text-white/70">Desh</span>
+              <span className="text-white font-bold text-2xl tracking-tight">
+              Huur<span className="text-white/70">baken</span>
             </span>
           </div>
 
           <div>
             <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 text-white/90 text-xs font-semibold px-3 py-1.5 rounded-full mb-6">
-              🏠 Trusted by 50,000+ users across Bangladesh
+              🏠 Trusted by property owners across Germany
             </div>
             <h2 className="text-4xl xl:text-5xl font-bold text-white leading-tight mb-4">
-              Find your perfect<br />
-              place to call <span className="text-[#80CBC4]">home.</span>
+              Direct buyer for your<br />
+              rented <span className="text-[#80CBC4]">property.</span>
             </h2>
             <p className="text-white/70 text-lg leading-relaxed max-w-sm">
-              Thousands of verified properties. Zero hassle. Find apartments, sublets, and more across Bangladesh.
+              Huurbaken buys rented houses and apartment buildings directly from landlords in Germany — fast, discreet, and commission-free.
             </p>
 
             {/* Stats */}
             <div className="grid grid-cols-3 gap-4 mt-10">
               {[
-                { num: "50K+", label: "Happy Tenants" },
-                { num: "12K+", label: "Properties" },
-                { num: "64", label: "Districts" },
+                { num: "320+", label: "Owners Served" },
+                { num: "1,450+", label: "Rented Units" },
+                { num: "18+", label: "German Cities" },
               ].map((stat) => (
                 <div key={stat.label} className="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-4 text-center">
                   <div className="text-2xl font-bold text-white">{stat.num}</div>
@@ -303,19 +313,20 @@ const SignInPage = () => {
             <div className="flex items-center gap-3 mb-3">
               <img src="https://i.pravatar.cc/40?img=5" alt="User" className="w-10 h-10 rounded-full border-2 border-white/30 object-cover" />
               <div>
-                <p className="text-white font-semibold text-sm">Rafiq Ahmed</p>
-                <p className="text-white/50 text-xs">Found his home in 3 days</p>
+                <p className="text-white font-semibold text-sm">Lukas Weber</p>
+                <p className="text-white/50 text-xs">Sold his rented building in Berlin</p>
               </div>
               <div className="ml-auto flex gap-0.5">
                 {[1,2,3,4,5].map(s => <span key={s} className="text-yellow-400 text-sm">★</span>)}
               </div>
             </div>
             <p className="text-white/70 text-sm leading-relaxed">
-              "RentDesh made it incredibly easy to find a verified apartment in Dhaka. Highly recommended!"
+              &ldquo;Huurbaken made it effortless to sell our tenanted apartment building in Berlin without disturbing our tenants.&rdquo;
             </p>
           </div>
         </div>
       </div>
+    </div>
     </div>
   );
 };

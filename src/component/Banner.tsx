@@ -2,10 +2,12 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import gsap from 'gsap'; // Corrected Import
-import { MapPin, Home, DollarSign, Search, ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react';
+import { MapPin, Home, Euro, Search, ChevronDown, ChevronLeft, ChevronRight, ArrowDownRight } from 'lucide-react';
+import { useLanguage } from '@/context/LanguageContext';
 
 const Banner = () => {
     const router = useRouter();
+    const { t } = useLanguage();
     const [location, setLocation] = useState('');
     const [propertyType, setPropertyType] = useState('');
     const [minPrice, setMinPrice] = useState('');
@@ -28,7 +30,7 @@ const Banner = () => {
     useEffect(() => {
         const timer = setInterval(() => {
             setCurrentSlide((prev) => (prev + 1) % slideImages.length);
-        }, 5000);
+        }, 3000);
         return () => clearInterval(timer);
     }, []);
 
@@ -71,10 +73,11 @@ const Banner = () => {
     }, []);
 
     return (
-        <div ref={bannerRef} className="relative w-full min-h-[85vh] flex items-center justify-center overflow-hidden">
+        <section className="w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+        <div ref={bannerRef} className="relative w-full min-h-[540px] sm:min-h-[600px] py-12 sm:py-16 md:py-0 flex items-center justify-center overflow-hidden rounded-[32px] shadow-xl border border-black/5 dark:border-white/10">
                 
                 {/* Background Image Slider */}
-                <div ref={bgRef} className="absolute inset-0 w-full h-full scale-110">
+                <div ref={bgRef} className="absolute inset-0 w-full h-full scale-105">
                     {slideImages.map((img, index) => (
                         <div 
                             key={index}
@@ -84,35 +87,57 @@ const Banner = () => {
                     ))}
                 </div>
 
-            {/* Dark Overlay */}
-            <div className="absolute inset-0 bg-black/55 backdrop-blur-[2px]"></div>
+            {/* Primary Dark Overlay */}
+            <div className="absolute inset-0 bg-[#0B1A18]/65 backdrop-blur-[2px]"></div>
 
             {/* Slider Navigation Arrows */}
             <button 
                 onClick={prevSlide}
-                className="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 z-20 p-2 md:p-3 rounded-full bg-black/30 hover:bg-[#009282] text-white backdrop-blur-sm transition-all shadow-lg border border-white/10 hover:border-transparent group"
+                aria-label="Previous slide"
+                className="hidden sm:flex absolute left-4 md:left-8 top-1/2 -translate-y-1/2 z-20 p-2 md:p-3 rounded-full bg-black/30 hover:bg-[#009282] text-white backdrop-blur-sm transition-all shadow-lg border border-white/10 hover:border-transparent group"
             >
                 <ChevronLeft className="w-6 h-6 md:w-8 md:h-8 group-hover:-translate-x-1 transition-transform" />
             </button>
             <button 
                 onClick={nextSlide}
-                className="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 z-20 p-2 md:p-3 rounded-full bg-black/30 hover:bg-[#009282] text-white backdrop-blur-sm transition-all shadow-lg border border-white/10 hover:border-transparent group"
+                aria-label="Next slide"
+                className="hidden sm:flex absolute right-4 md:right-8 top-1/2 -translate-y-1/2 z-20 p-2 md:p-3 rounded-full bg-black/30 hover:bg-[#009282] text-white backdrop-blur-sm transition-all shadow-lg border border-white/10 hover:border-transparent group"
             >
                 <ChevronRight className="w-6 h-6 md:w-8 md:h-8 group-hover:translate-x-1 transition-transform" />
             </button>
 
             {/* Main Content */}
-            <div className="relative z-10 w-full max-w-7xl px-4 md:px-8 flex flex-col items-center text-center mt-10">
-                
+            <div className="relative z-10 w-full max-w-4xl px-4 md:px-10 flex flex-col items-center text-center mt-2 sm:mt-4">
+                <span className="inline-block px-4 py-1.5 mb-4 bg-white/15 text-white text-[11px] sm:text-xs font-bold uppercase tracking-widest rounded-full backdrop-blur-md border border-white/25">
+                    {t.banner.badge}
+                </span>
+
                 {/* Headline */}
-                <h1 ref={headlineRef} className="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-6 tracking-tight drop-shadow-lg font-serif">
-                    Find Your Perfect Space
+                <h1 ref={headlineRef} className="text-3xl sm:text-5xl lg:text-6xl font-bold text-white mb-4 sm:mb-5 tracking-tight drop-shadow-lg font-serif max-w-4xl leading-tight">
+                    {t.banner.headline}
                 </h1>
                 
                 {/* Subheadline */}
-                <p ref={subheadRef} className="text-lg md:text-xl text-gray-200 mb-12 max-w-2xl drop-shadow-md">
-                    Book premium apartments, modern villas, and trusted commercial spaces across RentDesh.
+                <p ref={subheadRef} className="text-base sm:text-lg md:text-xl text-gray-200 mb-6 sm:mb-8 max-w-3xl drop-shadow-md">
+                    {t.banner.subhead}
                 </p>
+
+                <div className="flex flex-wrap items-center justify-center gap-4 mb-10">
+                    <a
+                        href="#sell-property"
+                        className="px-7 py-3.5 rounded-2xl bg-[#009282] hover:bg-[#007A6C] text-white font-bold text-sm md:text-base shadow-lg shadow-[#009282]/30 transition-all inline-flex items-center gap-2"
+                    >
+                        {t.banner.ctaPrimary}
+                        <ArrowDownRight className="w-4 h-4" />
+                    </a>
+                    <button
+                        type="button"
+                        onClick={() => router.push('/properties')}
+                        className="px-7 py-3.5 rounded-2xl bg-white/15 hover:bg-white/25 text-white border border-white/25 backdrop-blur-md font-bold text-sm md:text-base transition-all"
+                    >
+                        {t.banner.ctaSecondary}
+                    </button>
+                </div>
 
                 {/* Glassmorphism Search Bar */}
                 <div 
@@ -124,7 +149,7 @@ const Banner = () => {
                         <MapPin className="text-[#009282] w-5 h-5 mr-3" />
                         <input 
                             type="text" 
-                            placeholder="Location" 
+                            placeholder={t.banner.locationPlaceholder} 
                             value={location}
                             onChange={(e) => setLocation(e.target.value)}
                             className="w-full bg-transparent outline-none text-gray-800 placeholder-gray-400 font-medium text-sm md:text-base" 
@@ -139,21 +164,21 @@ const Banner = () => {
                             onChange={(e) => setPropertyType(e.target.value)}
                             className="w-full bg-transparent outline-none text-gray-800 cursor-pointer appearance-none font-medium text-sm md:text-base pr-8"
                         >
-                            <option value="">Property Type</option>
-                            <option value="apartment">Apartment</option>
-                            <option value="house">House</option>
-                            <option value="commercial">Commercial</option>
-                            <option value="studio">Studio</option>
+                            <option value="">{t.banner.typePlaceholder}</option>
+                            <option value="apartment">Apartment Building</option>
+                            <option value="house">Rented House</option>
+                            <option value="commercial">Mixed-Use / Commercial</option>
+                            <option value="studio">Studio Block</option>
                         </select>
                         <ChevronDown className="absolute right-4 text-gray-400 w-4 h-4 pointer-events-none" />
                     </div>
 
                     {/* Min Price */}
                     <div className="flex w-full md:w-[15%] items-center bg-white rounded-2xl px-4 py-3.5 transition-all focus-within:ring-2 focus-within:ring-[#009282] focus-within:border-transparent">
-                        <DollarSign className="text-[#009282] w-5 h-5 mr-1" />
+                        <Euro className="text-[#009282] w-5 h-5 mr-1" />
                         <input 
                             type="number" 
-                            placeholder="Min Price" 
+                            placeholder={t.banner.minPrice} 
                             value={minPrice}
                             onChange={(e) => setMinPrice(e.target.value)}
                             className="w-full bg-transparent outline-none text-gray-800 placeholder-gray-400 font-medium text-sm md:text-base" 
@@ -162,10 +187,10 @@ const Banner = () => {
 
                     {/* Max Price */}
                     <div className="flex w-full md:w-[15%] items-center bg-white rounded-2xl px-4 py-3.5 transition-all focus-within:ring-2 focus-within:ring-[#009282] focus-within:border-transparent">
-                        <DollarSign className="text-[#009282] w-5 h-5 mr-1" />
+                        <Euro className="text-[#009282] w-5 h-5 mr-1" />
                         <input 
                             type="number" 
-                            placeholder="Max Price" 
+                            placeholder={t.banner.maxPrice} 
                             value={maxPrice}
                             onChange={(e) => setMaxPrice(e.target.value)}
                             className="w-full bg-transparent outline-none text-gray-800 placeholder-gray-400 font-medium text-sm md:text-base" 
@@ -182,14 +207,15 @@ const Banner = () => {
                             if (maxPrice) params.set('maxPrice', maxPrice);
                             router.push(`/properties?${params.toString()}`);
                         }}
-                        className="w-full md:w-auto flex-1 bg-gradient-to-r from-[#009282] to-[#00a896] text-white rounded-2xl px-6 py-3.5 flex items-center justify-center font-bold transition-all shadow-[0_4px_12px_rgba(0,146,130,0.3)] hover:shadow-[0_6px_16px_rgba(0,146,130,0.4)] active:scale-[0.98] text-sm md:text-base"
+                        className="w-full md:w-auto flex-1 bg-[#009282] hover:bg-[#007A6C] text-white rounded-2xl px-6 py-3.5 flex items-center justify-center font-bold transition-all shadow-md active:scale-[0.98] text-sm md:text-base cursor-pointer"
                     >
                         <Search className="w-5 h-5 mr-2" />
-                        Search
+                        {t.banner.search}
                     </button>
                 </div>
             </div>
         </div>
+        </section>
     );
 };
 

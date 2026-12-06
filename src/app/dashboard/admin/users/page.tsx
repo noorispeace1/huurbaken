@@ -5,6 +5,7 @@ import { useSession } from "@/lib/auth-client";
 import { updateUserRole } from "@/lib/actions/users";
 import { toast } from "react-toastify";
 import { Users, Shield, UserCheck, RefreshCw } from "lucide-react";
+import DashboardSpinner from "@/component/dashboard/DashboardSpinner";
 
 export default function AdminUsersPage() {
   const { data: session } = useSession();
@@ -60,16 +61,11 @@ export default function AdminUsersPage() {
   };
 
   if (loading) {
-    return (
-      <div className="min-h-[60vh] flex flex-col items-center justify-center">
-        <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#009282] to-[#00b8a4] animate-pulse shadow-lg mb-4" />
-        <p className="text-[#9CA3AF] text-sm font-medium">Loading user list...</p>
-      </div>
-    );
+    return <DashboardSpinner variant="section" label="Loading user list..." />;
   }
 
   return (
-    <div className="flex flex-col gap-6 max-w-6xl w-full mx-auto">
+    <div className="flex flex-col gap-6 max-w-[1600px] w-full mx-auto pb-8">
       {/* Header */}
       <div className="flex justify-between items-center">
         <div>

@@ -2,7 +2,8 @@ import React from 'react';
 
 async function getReviews() {
   try {
-    const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/reviews`, { next: { revalidate: 60 } });
+    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "http://127.0.0.1:5000";
+    const res = await fetch(`${baseUrl}/reviews`, { next: { revalidate: 60 } } as RequestInit);
     if (!res.ok) return [];
     return res.json();
   } catch (error) {
@@ -52,7 +53,7 @@ export default async function CustomerReviews() {
             Trusted by <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00E5CC] to-[#009282]">Tenants</span>
           </h2>
           <p className="text-gray-400 max-w-2xl mx-auto text-sm md:text-base">
-            Discover what our community is saying about their experience renting through RentDesh. Genuine reviews from verified tenants.
+            Discover what property owners and residents say about working with Huurbaken across Germany.
           </p>
         </div>
 

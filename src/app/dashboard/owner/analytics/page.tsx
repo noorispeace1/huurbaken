@@ -26,10 +26,10 @@ const expenseBreakdown = [
 const COLORS = ["#6366F1", "#EC4899", "#14B8A6", "#F59E0B"];
 
 const propertyPerformance = [
-  { name: "Gulshan Villa", revenue: 85000, occupancy: 100 },
-  { name: "Banani Studio", revenue: 45000, occupancy: 85 },
-  { name: "Dhanmondi Apt", revenue: 60000, occupancy: 90 },
-  { name: "Bashundhara", revenue: 35000, occupancy: 60 },
+  { name: "Berlin Mitte", revenue: 85000, occupancy: 100 },
+  { name: "Munich Schwabing", revenue: 60000, occupancy: 95 },
+  { name: "Hamburg Eppendorf", revenue: 45000, occupancy: 88 },
+  { name: "Frankfurt Main", revenue: 35000, occupancy: 82 },
 ];
 
 // ── Components ────────────────────────────────────────────────────────────────
@@ -52,7 +52,7 @@ const MetricCard = ({ title, amount, trend, isPositive, icon }) => (
   </div>
 );
 
-const CustomTooltip = ({ active, payload, label }) => {
+const CustomTooltip = ({ active, payload, label }: { active?: boolean; payload?: any[]; label?: string }) => {
   if (active && payload && payload.length) {
     return (
       <div className="bg-gray-900/95 backdrop-blur-md border border-gray-800 rounded-2xl shadow-2xl p-4 text-sm text-white">
@@ -63,7 +63,7 @@ const CustomTooltip = ({ active, payload, label }) => {
               <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: p.color }} />
               <span className="text-gray-300">{p.name}</span>
             </span>
-            <span className="font-bold">৳{(p.value / 1000).toFixed(1)}k</span>
+            <span className="font-bold">€{(p.value / 1000).toFixed(1)}k</span>
           </div>
         ))}
       </div>
@@ -103,9 +103,9 @@ export default function OwnerAnalyticsUnique() {
 
       {/* Metrics Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        <MetricCard title="Total Revenue" amount="৳8.4L" trend={12.5} isPositive={true} icon="💎" />
-        <MetricCard title="Net Profit" amount="৳6.1L" trend={15.2} isPositive={true} icon="📈" />
-        <MetricCard title="Total Expenses" amount="৳2.3L" trend={-4.1} isPositive={false} icon="📉" />
+        <MetricCard title="Total Revenue" amount="€84.0k" trend={12.5} isPositive={true} icon="💎" />
+        <MetricCard title="Net Profit" amount="€61.0k" trend={15.2} isPositive={true} icon="📈" />
+        <MetricCard title="Total Expenses" amount="€23.0k" trend={-4.1} isPositive={false} icon="📉" />
         <MetricCard title="Avg. ROI" amount="8.4%" trend={1.2} isPositive={true} icon="🎯" />
       </div>
 
@@ -135,7 +135,7 @@ export default function OwnerAnalyticsUnique() {
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E5E7EB" />
                 <XAxis dataKey="month" axisLine={false} tickLine={false} tick={{fill: '#9CA3AF', fontSize: 12}} dy={10} />
-                <YAxis axisLine={false} tickLine={false} tick={{fill: '#9CA3AF', fontSize: 12}} tickFormatter={(v) => `৳${v/1000}k`} />
+                <YAxis axisLine={false} tickLine={false} tick={{fill: '#9CA3AF', fontSize: 12}} tickFormatter={(v) => `€${v/1000}k`} />
                 <Tooltip content={<CustomTooltip />} />
                 <Legend wrapperStyle={{ paddingTop: '20px' }} iconType="circle" />
                 <Bar dataKey="revenue" name="Revenue" fill="#6366F1" radius={[6, 6, 0, 0]} barSize={20} />
@@ -175,7 +175,7 @@ export default function OwnerAnalyticsUnique() {
                 <Tooltip 
                   contentStyle={{ backgroundColor: 'rgba(17, 24, 39, 0.9)', border: '1px solid #374151', borderRadius: '12px', color: '#fff' }}
                   itemStyle={{ color: '#fff' }}
-                  formatter={(value) => `৳${(value/1000).toFixed(1)}k`}
+                  formatter={(value) => `€${(value/1000).toFixed(1)}k`}
                 />
               </PieChart>
             </ResponsiveContainer>
@@ -183,7 +183,7 @@ export default function OwnerAnalyticsUnique() {
             {/* Center Label for Pie */}
             <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none mt-[-10px]">
               <span className="text-gray-400 text-xs font-bold uppercase tracking-wider">Total</span>
-              <span className="text-white text-xl font-black">৳1.1L</span>
+              <span className="text-white text-xl font-black">€11.0k</span>
             </div>
           </div>
           
@@ -194,7 +194,7 @@ export default function OwnerAnalyticsUnique() {
                   <span className="w-3 h-3 rounded-full shadow-[0_0_10px_currentColor]" style={{ backgroundColor: COLORS[i], color: COLORS[i] }} />
                   <span className="text-sm font-medium text-gray-300">{item.name}</span>
                 </div>
-                <span className="text-sm font-bold text-white">৳{(item.value/1000).toFixed(1)}k</span>
+                <span className="text-sm font-bold text-white">€{(item.value/1000).toFixed(1)}k</span>
               </div>
             ))}
           </div>
@@ -213,7 +213,7 @@ export default function OwnerAnalyticsUnique() {
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={propertyPerformance} layout="vertical" margin={{ top: 0, right: 30, left: 30, bottom: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" horizontal={true} vertical={false} stroke="#E5E7EB" />
-                <XAxis type="number" axisLine={false} tickLine={false} tick={{fill: '#9CA3AF', fontSize: 12}} tickFormatter={(v) => `৳${v/1000}k`} />
+                <XAxis type="number" axisLine={false} tickLine={false} tick={{fill: '#9CA3AF', fontSize: 12}} tickFormatter={(v) => `€${v/1000}k`} />
                 <YAxis dataKey="name" type="category" axisLine={false} tickLine={false} tick={{fill: '#4B5563', fontSize: 13, fontWeight: 600}} width={120} />
                 <Tooltip cursor={{fill: '#F3F4F6'}} content={<CustomTooltip />} />
                 <Bar dataKey="revenue" name="Revenue" fill="#8B5CF6" radius={[0, 6, 6, 0]} barSize={24}>
@@ -241,9 +241,9 @@ export default function OwnerAnalyticsUnique() {
             
             <ul className="space-y-4 mt-6">
               {[
-                "Gulshan Villa is generating 40% of your total revenue.",
-                "Maintenance costs spiked in April due to AC repairs.",
-                "Dhanmondi Apt has a lease expiring in 45 days. Consider renewing.",
+                "Berlin Mitte is generating 40% of your total portfolio yield.",
+                "Maintenance costs spiked in April due to heating modernization.",
+                "Hamburg Eppendorf has a lease renewal window in 45 days.",
                 "Overall occupancy is stable at 92%."
               ].map((insight, i) => (
                 <li key={i} className="flex items-start gap-3 bg-white/10 p-4 rounded-2xl backdrop-blur-md border border-white/10 hover:bg-white/20 transition-all hover:translate-x-1 cursor-default">

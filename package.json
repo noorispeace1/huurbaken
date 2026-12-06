@@ -3,10 +3,13 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "node init && next dev",
-    "build": "node init && next build",
-    "start": "node init && next start",
-    "lint": "eslint"
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "postinstall": "prisma generate --schema=backend/prisma/schema.prisma --generator rootClient",
+    "backend:dev": "npm --prefix backend run dev",
+    "db:setup": "npm --prefix backend run db:setup"
   },
   "dependencies": {
     "@better-auth/mongo-adapter": "^1.6.19",
@@ -19,6 +22,7 @@
     "@heroui/navbar": "^2.2.30",
     "@heroui/react": "^3.2.0",
     "@heroui/styles": "^3.2.0",
+    "@prisma/client": "^6.19.3",
     "better-auth": "^1.6.19",
     "framer-motion": "^12.40.0",
     "gsap": "^3.15.0",
@@ -26,22 +30,26 @@
     "lucide-react": "^1.20.0",
     "mongo": "^0.1.0",
     "next": "16.2.9",
+    "nodemailer": "^10.6.3",
     "react": "^19.2.4",
     "react-dom": "19.2.4",
     "react-hot-toast": "^2.6.0",
     "react-toastify": "^11.1.0",
     "recharts": "^3.8.1",
     "stripe": "^22.2.1",
-    "toastify": "^2.0.1"
+    "toastify": "^2.0.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
     "@types/node": "^26.1.1",
+    "@types/nodemailer": "^8.0.2",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
     "babel-plugin-react-compiler": "1.0.0",
     "eslint": "^9",
     "eslint-config-next": "16.2.9",
+    "prisma": "^6.19.3",
     "tailwindcss": "^4",
     "typescript": "^6.0.3"
   }

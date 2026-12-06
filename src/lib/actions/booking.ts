@@ -2,7 +2,7 @@
 
 import { revalidatePath } from 'next/cache';
 
-const baseUrl = `${process.env.NEXT_PUBLIC_BASE_URL}`;
+const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "http://127.0.0.1:5000";
 
 // Fetch all bookings for a user
 export const fetchUserBookings = async (email) => {

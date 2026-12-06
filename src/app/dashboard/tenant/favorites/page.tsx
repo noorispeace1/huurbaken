@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useSession } from "@/lib/auth-client";
 import FavoriteButton from "@/component/dashboard/FavoriteButton";
+import DashboardSpinner from "@/component/dashboard/DashboardSpinner";
 
 export default function FavoritesPage() {
   const { data: session, isPending: sessionLoading } = useSession();
@@ -41,14 +42,7 @@ export default function FavoritesPage() {
   };
 
   if (sessionLoading || loading) {
-    return (
-      <div className="w-full max-w-[1200px] mx-auto p-4 sm:p-6 lg:p-8 min-h-[60vh] flex flex-col items-center justify-center">
-        <div className="flex flex-col items-center gap-4">
-          <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#009282] to-[#00b8a4] animate-pulse shadow-lg" />
-          <p className="text-[#9CA3AF] text-sm font-medium">Loading your favorites...</p>
-        </div>
-      </div>
-    );
+    return <DashboardSpinner variant="section" label="Loading your favorites..." />;
   }
 
   if (!session) {
@@ -124,7 +118,7 @@ export default function FavoritesPage() {
               <div className="p-5">
                 <div className="flex justify-between items-start mb-1.5">
                   <h3 className="text-lg font-bold text-[#1C1C1E] line-clamp-1 flex-1">{property.title || "Untitled Property"}</h3>
-                  <span className="text-[#009282] font-bold shrink-0 ml-3">৳{property.monthlyRent}/mo</span>
+                  <span className="text-[#009282] font-bold shrink-0 ml-3">€{property.monthlyRent}/mo</span>
                 </div>
                 <div className="flex items-center text-[#6B7280] text-sm mb-4">
                   <svg className="w-4 h-4 mr-1.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>

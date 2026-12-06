@@ -5,6 +5,7 @@ import NextLink from "next/link";
 import { useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
 import { toast } from "react-toastify";
+import { signUpSchema, extractZodErrors } from "@/lib/validations";
 
 const SignUpPage = () => {
   const router = useRouter();
@@ -35,14 +36,10 @@ const SignUpPage = () => {
     setError("");
     setSuccess("");
 
-    if (!formData.name || !formData.email || !formData.password) {
-      setError("Please fill in all required fields.");
-      setLoading(false);
-      return;
-    }
-
-    if (formData.password.length < 8) {
-      setError("Password must be at least 8 characters.");
+    const parsed = extractZodErrors(signUpSchema, formData);
+    if (!parsed.success) {
+      setError(parsed.firstError);
+      toast.error(parsed.firstError);
       setLoading(false);
       return;
     }
@@ -78,16 +75,21 @@ const SignUpPage = () => {
     setGoogleLoading(true);
     setError("");
     try {
-      const { data, error } = await authClient.signIn.social({ 
+      const { error } = await authClient.signIn.social({
         provider: "google",
-        callbackURL: "/dashboard"
+        callbackURL: "/dashboard",
+        errorCallbackURL: "/auth/signup",
       });
       if (error) {
-        setError(error.message || "Google Sign-In failed.");
-        toast.error(error.message || "Google Sign-In failed.");
+        const msg =
+          error.status === 404 || error.message?.toLowerCase().includes("provider")
+            ? "Google OAuth is not configured yet. Add GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET to .env.local."
+            : error.message || "Google Sign-Up failed.";
+        setError(msg);
+        toast.error(msg);
         setGoogleLoading(false);
       }
-    } catch (err) {
+    } catch {
       setError("Something went wrong with Google Sign-In.");
       toast.error("Something went wrong with Google Sign-In.");
       setGoogleLoading(false);
@@ -95,17 +97,18 @@ const SignUpPage = () => {
   };
 
   return (
-    <div className="min-h-screen flex bg-transparent">
+    <div className="w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div className="min-h-[720px] flex rounded-[32px] overflow-hidden border border-gray-200 dark:border-white/10 shadow-xl bg-white dark:bg-[#0B1A18]">
 
-      {/* ── Right Visual Panel (shown on left for signup) ── */}
+      {/* ── Left Visual Panel ── */}
       <div className="hidden lg:block w-[45%] relative overflow-hidden">
         <div
           className="absolute inset-0 bg-cover bg-center"
           style={{ backgroundImage: "url('https://images.unsplash.com/photo-1560448204-603b3fc33ddc?q=80&w=2070&auto=format&fit=crop')" }}
         />
-        <div className="absolute inset-0 bg-gradient-to-br from-[#1A237E]/90 via-[#283593]/75 to-[#3949AB]/60" />
-        <div className="absolute top-[-80px] left-[-80px] w-96 h-96 bg-white/5 rounded-full blur-3xl" />
-        <div className="absolute bottom-[-60px] right-[-60px] w-80 h-80 bg-indigo-500/20 rounded-full blur-3xl" />
+        <div className="absolute inset-0 bg-[#0B1A18]/85" />
+        <div className="absolute top-[-80px] left-[-80px] w-96 h-96 bg-[#009282]/20 rounded-full blur-3xl" />
+        <div className="absolute bottom-[-60px] right-[-60px] w-80 h-80 bg-[#009282]/15 rounded-full blur-3xl" />
 
         <div className="relative z-10 flex flex-col justify-between h-full p-14 xl:p-20">
           <div className="flex items-center gap-3">
@@ -116,30 +119,30 @@ const SignUpPage = () => {
               </svg>
             </div>
             <span className="text-white font-bold text-2xl tracking-tight">
-              Rent<span className="text-white/70">Desh</span>
+              Huur<span className="text-white/70">baken</span>
             </span>
           </div>
 
           <div>
             <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 text-white/90 text-xs font-semibold px-3 py-1.5 rounded-full mb-6">
-              ✨ Join 50,000+ happy users today
+              ✨ Direct German Real Estate Acquisition
             </div>
             <h2 className="text-4xl xl:text-5xl font-bold text-white leading-tight mb-4">
-              Start your<br />
-              journey to a<br />
-              <span className="text-[#9FA8DA]">better home.</span>
+              Sell your rented<br />
+              property with<br />
+              <span className="text-[#009282]">full confidence.</span>
             </h2>
             <p className="text-white/70 text-lg leading-relaxed max-w-sm">
-              Create a free account and browse thousands of verified rental listings across Bangladesh.
+              Create your Huurbaken account to submit rented houses or apartment buildings and track offers directly.
             </p>
 
             {/* Feature list */}
             <div className="flex flex-col gap-3 mt-8">
               {[
-                "✓  Verified landlords & properties",
-                "✓  Direct chat with owners",
-                "✓  Zero brokerage fees",
-                "✓  Listings in 64 districts",
+                "✓  Direct purchase — zero brokerage fees",
+                "✓  Existing leases remain protected",
+                "✓  Fast valuation within 48 hours",
+                "✓  Active across 18+ German cities",
               ].map((feat) => (
                 <div key={feat} className="flex items-center gap-2 text-white/80 text-sm font-medium">
                   {feat}
@@ -153,32 +156,32 @@ const SignUpPage = () => {
             <div className="flex items-center gap-3 mb-3">
               <img src="https://i.pravatar.cc/40?img=12" alt="User" className="w-10 h-10 rounded-full border-2 border-white/30 object-cover" />
               <div>
-                <p className="text-white font-semibold text-sm">Nadia Islam</p>
-                <p className="text-white/50 text-xs">Property Owner, Chittagong</p>
+                <p className="text-white font-semibold text-sm">Anna Mueller</p>
+                <p className="text-white/50 text-xs">Property Owner, Hamburg</p>
               </div>
               <div className="ml-auto flex gap-0.5">
                 {[1,2,3,4,5].map(s => <span key={s} className="text-yellow-400 text-sm">★</span>)}
               </div>
             </div>
             <p className="text-white/70 text-sm leading-relaxed">
-              "I listed my property on RentDesh and found a tenant within a week. The platform is so easy to use!"
+              &ldquo;I submitted my rented building on Huurbaken and received a fair direct offer within days.&rdquo;
             </p>
           </div>
         </div>
       </div>
 
       {/* ── Right Form Panel ── */}
-      <div className="w-full lg:w-[55%] flex flex-col justify-center px-4 sm:px-8 relative overflow-y-auto py-12 bg-gray-50/30 dark:bg-[#0a0a0a]">
+      <div className="w-full lg:w-[55%] flex flex-col justify-center px-4 sm:px-8 relative overflow-y-auto py-10 bg-white dark:bg-[#0B1A18]">
 
         {/* Top link */}
-        <div className="absolute top-8 right-8 sm:right-14 z-10">
+        <div className="absolute top-6 right-8 sm:right-12 z-10">
           <NextLink href="/auth/signin" className="text-[14px] text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white font-medium transition-colors flex items-center gap-1.5">
             Already have an account?{" "}
-            <span className="text-[#009282] dark:text-[#4ECCA3] font-bold">Sign In</span>
+            <span className="text-[#009282] font-bold">Sign In</span>
           </NextLink>
         </div>
 
-        <div className="w-full max-w-[450px] mx-auto mt-12 lg:mt-0 bg-white dark:bg-[#121212] p-8 sm:p-10 rounded-[2rem] border border-gray-200/80 dark:border-white/10 shadow-2xl shadow-gray-200/40 dark:shadow-none">
+        <div className="w-full max-w-[440px] mx-auto mt-10 lg:mt-4">
           
           {/* Header */}
           <div className="mb-8">
@@ -389,6 +392,7 @@ const SignUpPage = () => {
           </p>
         </div>
       </div>
+    </div>
     </div>
   );
 };
