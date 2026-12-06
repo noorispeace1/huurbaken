@@ -108,11 +108,11 @@ const Navbar = () => {
             : "bg-white/90 dark:bg-[#0F1F1D]/90 backdrop-blur-md border-b border-[#F9FAFB] dark:border-[#1C2E2C]"
         }`}
       >
-        <div className={pathname?.startsWith("/dashboard") ? "max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-8" : "max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8"}>
-          <div className="flex items-center justify-between h-[68px] gap-2">
+        <div className={pathname?.startsWith("/dashboard") ? "max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-8" : "max-w-[1200px] mx-auto px-3 sm:px-6 lg:px-8"}>
+          <div className="flex items-center justify-between h-[68px] gap-3">
 
             {/* ── Brand ── */}
-            <div className="flex items-center gap-2.5 sm:gap-4 min-w-0">
+            <div className="flex items-center gap-2.5 sm:gap-4 shrink-0">
               {/* Mobile hamburger */}
               <button
                 className="lg:hidden flex flex-col justify-center items-center w-9 h-9 gap-1.5 rounded-xl hover:bg-[#F9FAFB] dark:hover:bg-white/10 transition-colors shrink-0"
@@ -128,9 +128,9 @@ const Navbar = () => {
                 <img
                   src="/huurbaken-icon.svg"
                   alt="Huurbaken"
-                  className="w-8 h-8 sm:w-9 sm:h-9 object-contain group-hover:scale-105 transition-transform duration-200"
+                  className="w-8 h-8 sm:w-9 sm:h-9 object-contain group-hover:scale-105 transition-transform duration-200 shrink-0"
                 />
-                <span className="font-extrabold text-[1.15rem] sm:text-[1.35rem] text-[#1C1C1E] dark:text-white tracking-tight leading-none">
+                <span className="font-extrabold text-[1.15rem] sm:text-[1.35rem] text-[#1C1C1E] dark:text-white tracking-tight leading-none whitespace-nowrap">
                   Huur<span className="text-[#009282]">baken</span>
                 </span>
               </Link>
@@ -159,14 +159,14 @@ const Navbar = () => {
             </div>
 
             {/* ── User Actions ── */}
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 shrink-0">
               <div className="lg:hidden">
                 <NotificationBell />
               </div>
 
-              {/* ── Bilingual Language Switch (NL / EN) ── */}
+              {/* ── Bilingual Language Switch (NL / EN) (visible sm+; inside mobile drawer on <sm) ── */}
               <div
-                className="flex items-center bg-[#F3F4F6] dark:bg-white/10 p-1 rounded-xl border border-[#E5E7EB] dark:border-white/10"
+                className="hidden sm:flex items-center bg-[#F3F4F6] dark:bg-white/10 p-1 rounded-xl border border-[#E5E7EB] dark:border-white/10"
                 role="group"
                 aria-label="Language switch"
               >
@@ -194,11 +194,11 @@ const Navbar = () => {
                 </button>
               </div>
 
-              {/* ── Dark / Light Toggle ── */}
+              {/* ── Dark / Light Toggle (visible sm+; inside mobile drawer on <sm) ── */}
               <button
                 onClick={toggleTheme}
                 aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-                className="relative w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-200 hover:scale-105 focus:outline-none"
+                className="hidden sm:flex relative w-10 h-10 rounded-xl items-center justify-center transition-all duration-200 hover:scale-105 focus:outline-none"
                 style={{
                   background: isDark ? "#0B1A18" : "#F1F5F4",
                   boxShadow: isDark
@@ -236,10 +236,10 @@ const Navbar = () => {
               </button>
 
               {isPending ? (
-                <div className="w-9 h-9 rounded-full bg-[#F3F4F6] animate-pulse" />
+                <div className="hidden sm:block w-9 h-9 rounded-full bg-[#F3F4F6] animate-pulse" />
               ) : session ? (
-                /* ── Logged In ── */
-                <div className="relative flex items-center gap-3" ref={dropdownRef}>
+                /* ── Logged In (visible sm+; mobile profile card is inside hamburger drawer) ── */
+                <div className="hidden sm:flex relative items-center gap-3" ref={dropdownRef}>
 
                   {/* Avatar Button */}
                   <button
@@ -373,6 +373,46 @@ const Navbar = () => {
               </Link>
             ))}
 
+
+            {/* Mobile Language & Theme Switch (< sm) */}
+            <div className="sm:hidden mt-2 pt-3 border-t border-[#F3F4F6] dark:border-white/10 flex items-center justify-between gap-3">
+              <div
+                className="flex items-center bg-[#F3F4F6] dark:bg-white/10 p-1 rounded-xl border border-[#E5E7EB] dark:border-white/10"
+                role="group"
+                aria-label="Mobile language switch"
+              >
+                <button
+                  type="button"
+                  onClick={() => setLang("nl")}
+                  className={`px-3 py-1.5 rounded-lg text-[11px] font-extrabold tracking-wider transition-all ${
+                    lang === "nl"
+                      ? "bg-[#009282] text-white shadow-sm"
+                      : "text-[#6B7280] dark:text-gray-300"
+                  }`}
+                >
+                  NL
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setLang("en")}
+                  className={`px-3 py-1.5 rounded-lg text-[11px] font-extrabold tracking-wider transition-all ${
+                    lang === "en"
+                      ? "bg-[#009282] text-white shadow-sm"
+                      : "text-[#6B7280] dark:text-gray-300"
+                  }`}
+                >
+                  EN
+                </button>
+              </div>
+
+              <button
+                type="button"
+                onClick={toggleTheme}
+                className="flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold bg-[#F3F4F6] dark:bg-white/10 text-[#0B1A18] dark:text-white border border-[#E5E7EB] dark:border-white/10"
+              >
+                <span>{isDark ? "🌙 Dark" : "☀️ Light"}</span>
+              </button>
+            </div>
 
             {/* Mobile Auth */}
             <div className="mt-3 pt-3 border-t border-[#F3F4F6]">  
